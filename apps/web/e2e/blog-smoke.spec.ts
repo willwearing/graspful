@@ -42,6 +42,27 @@ test.describe("Blog smoke tests", () => {
     ).toBeVisible();
   });
 
+  test("/blog/add-spaced-repetition-to-an-online-course loads with heading, Article JSON-LD and links", async ({ page }) => {
+    const path = "/blog/add-spaced-repetition-to-an-online-course";
+    const res = await page.goto(path);
+    expect(res?.status()).toBe(200);
+    await expect(page.getByRole("heading", { level: 1 }).first()).toContainText(
+      /spaced repetition to an online course/i,
+    );
+    const jsonLd = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(jsonLd.some((text) => text.includes('"@type":"Article"'))).toBe(true);
+    await expect(page.locator('a[href="/docs/concepts/spaced-repetition"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/docs/course-schema"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/docs/quickstart"]').first()).toBeVisible();
+  });
+
+  test("/docs/concepts/spaced-repetition links to the spaced repetition post", async ({ page }) => {
+    await page.goto("/docs/concepts/spaced-repetition");
+    await expect(
+      page.locator('main a[href="/blog/add-spaced-repetition-to-an-online-course"]').first(),
+    ).toBeVisible();
+  });
+
   test("unknown blog slugs return 404", async ({ page }) => {
     const res = await page.goto("/blog/does-not-exist");
     expect(res?.status()).toBe(404);
