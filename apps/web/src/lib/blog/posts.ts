@@ -57,6 +57,24 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "ai generated training content review",
     ],
   },
+  {
+    slug: "add-spaced-repetition-to-an-online-course",
+    title: "How to Add Spaced Repetition to an Online Course",
+    heading: "How to add spaced repetition to an online course",
+    description:
+      "Give each learner a short review of a topic just before they forget it, with gaps that grow from 1 to 3, 7 and 14 days. Here are three ways to do it and the real schedule Graspful uses.",
+    summary:
+      "Three ways to add spaced repetition, the real review schedule, the mastery rules that go with it, and what you write in the course so it works.",
+    publishedAt: "2026-11-28",
+    updatedAt: "2026-11-28",
+    keywords: [
+      "spaced repetition online course",
+      "add spaced repetition to a course",
+      "spaced repetition for course creators",
+      "mastery learning online course",
+      "how to make an online course people remember",
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
