@@ -75,6 +75,24 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "how to make an online course people remember",
     ],
   },
+  {
+    slug: "turn-sops-into-onboarding-training",
+    title: "How to Turn SOPs Into Onboarding Training That Sticks",
+    heading: "How to turn SOPs into onboarding training new hires remember",
+    description:
+      "Split each SOP into the decisions a new hire makes, write a scenario question for each, skip what each hire already knows, and bring hard steps back over weeks. Commands and a real example inside.",
+    summary:
+      "From a folder of SOPs to a reviewed onboarding course, with real commands, real review output and the rules new hires study under.",
+    publishedAt: "2026-11-29",
+    updatedAt: "2026-11-29",
+    keywords: [
+      "turn sops into training",
+      "sop training for new hires",
+      "onboarding training from sops",
+      "sop for training",
+      "employee onboarding training with ai",
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

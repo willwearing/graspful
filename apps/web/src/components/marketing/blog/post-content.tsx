@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import { AddSpacedRepetitionToAnOnlineCourse } from "./posts/add-spaced-repetition-to-an-online-course";
+import { TurnSopsIntoOnboardingTraining } from "./posts/turn-sops-into-onboarding-training";
 import { AiGeneratedCourseQualityChecklist } from "./posts/ai-generated-course-quality-checklist";
 import { TurnDocsIntoACourseWithClaudeCode } from "./posts/turn-docs-into-a-course-with-claude-code";
 
@@ -8,4 +9,5 @@ export const BLOG_POST_CONTENT: Record<string, ComponentType> = {
   "turn-docs-into-a-course-with-claude-code": TurnDocsIntoACourseWithClaudeCode,
   "ai-generated-course-quality-checklist": AiGeneratedCourseQualityChecklist,
   "add-spaced-repetition-to-an-online-course": AddSpacedRepetitionToAnOnlineCourse,
+  "turn-sops-into-onboarding-training": TurnSopsIntoOnboardingTraining,
 };
