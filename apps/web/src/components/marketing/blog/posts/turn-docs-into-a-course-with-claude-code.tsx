@@ -232,6 +232,13 @@ Stats: 37 concepts (37 authored, 0 stubs), 79 KPs, 240 problems`}</Code>
         early part of that chain after the diagnostic. A learner who
         doesn&apos;t starts at the bottom.
       </P>
+      <P>
+        Building onboarding for a team from SOPs instead of product docs? See{" "}
+        <A href="/blog/turn-sops-into-onboarding-training">
+          how to turn SOPs into onboarding training
+        </A>
+        .
+      </P>
 
       <H2 id="learners">What your learners get</H2>
       <P>
