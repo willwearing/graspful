@@ -729,10 +729,14 @@ concepts:
 
           vs New Relic: Similar to Datadog — PostHog adds product analytics and replay, but New Relic has more mature enterprise features.
 
+          Where every tool stops: most observability tools tell you something broke and hand you the triage. In PostHog, errors, logs, and traces are all self-driving signal sources, so a regression can arrive as an investigated report with a pull request attached. Only two competitors are moving in this direction at all: Datadog with Bits AI, and Sentry with Seer.
+
           Entry scenarios:
           1. Sentry replacement: Consolidate into PostHog already used for analytics/flags.
           2. First observability tool: Early-stage, 100K exceptions/month free tier.
           3. Session Replay → Error Tracking: Errors surfaced in replays tracked systematically.
+
+          A common cost objection is "Sentry pretty much priced us out." These teams cap what they capture to keep the bill down. Answer with both free allowances: Error Tracking and Session Replay are on usage-based pricing, with 100K exceptions and 5K recordings free every month.
         instructionContent:
           - body: '"Sentry gives you the stack trace. PostHog gives you the stack trace, the user''s session, and the business impact." Don''t try to fully replace Datadog — position as complement for user-facing issues.'
             type: callout
@@ -1102,6 +1106,8 @@ concepts:
 
           Watch for the active batch exports trait in Vitally. It means the team already sends PostHog data out. The natural next step is the other direction: Data Warehouse, bringing their business data in. They likely aren't thinking of PostHog as a warehouse at all, so you have to raise it.
 
+          A second trait shows the opposite direction. The active external data schemas trait in Vitally (active_external_data_schemas) means the team has already connected external data sources and is bringing data in. They use PostHog as a data platform, beyond analytics. Read it as: data in is live. The active batch exports trait (active_batch_exports) is the one that means data out.
+
           A high rows-synced trait in Vitally (rowsSyncedLast30DaysIfSendingData) reads differently. It means significant data is already moving through PostHog. Data Infrastructure is an active use case for that account, so treat it as one they already run, not a new pitch.
 
           An evaluation costs little to start. The Data Warehouse free tier covers 1M rows a month, plus free historical syncs. The Batch Exports free tier also covers 1M rows a month.
@@ -1459,6 +1465,8 @@ concepts:
           Release Engineering: Feature Flags is primary/only paid product, high flag evaluations but low experiment count, customer mentions LaunchDarkly, engineering-only users.
 
           Observability: Error Tracking active but low product count, customer mentions Sentry/Datadog, high Replay usage with error filtering, engineering-heavy users.
+
+          Watch for errors sent to Product Analytics as custom events. Those error events are only a chart, with no stack traces and no alerts. That's an Error Tracking cross-sell. The internal proof point: one account went from $50K to $20K ARR by switching its error events to Error Tracking. Open with a question: "What happens to those error events today?"
 
           Self-driving readiness: if Error Tracking, Logs, or health checks are active, the account is already set up for self-driving. Each one is a signal source. An SRE team that instrumented for observability has done the setup work without meaning to. That makes Observability to self-driving the strongest expansion in the playbook. The pitch: "You've got the signals. Want an agent to investigate them and open the PR, instead of you triaging every alert?"
 
