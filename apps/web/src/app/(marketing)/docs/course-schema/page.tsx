@@ -464,7 +464,12 @@ concepts:
           <Link href="/docs/review-gate" className="text-primary hover:underline">
             review gate
           </Link>{" "}
-          runs additional quality checks on top of schema validation.
+          runs additional quality checks on top of schema validation. To run
+          both on every pull request, see{" "}
+          <Link href="/blog/git-based-course-authoring" className="text-primary hover:underline">
+            Git-based course authoring
+          </Link>
+          .
         </p>
       </Callout>
     </DocPage>

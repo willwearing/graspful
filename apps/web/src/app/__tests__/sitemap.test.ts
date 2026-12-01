@@ -35,6 +35,9 @@ describe("sitemap", () => {
     expect(
       urls.some((url) => url.endsWith("/blog/turn-sops-into-onboarding-training")),
     ).toBe(true);
+    expect(
+      urls.some((url) => url.endsWith("/blog/git-based-course-authoring")),
+    ).toBe(true);
     expect(urls.some((url) => url.includes("/sign-up"))).toBe(false);
     expect(urls.some((url) => url.includes("/sign-in"))).toBe(false);
   });
