@@ -56,6 +56,8 @@ concepts:
           Every use case playbook follows the same section order, so you always know where to look. It runs from the job to be done, through products, adoption paths, business impact, personas, signals, discovery, competitive positioning, and known limitations, to getting a customer started, cross-sell pathways, internal resources, and company archetypes. The discovery step is the Command of the Message section, seventh in the order, right after signals. That's where you'll find the discovery questions, negative consequences, desired state, outcomes, and metrics for the use case. Only three playbooks deviate. Growth and Marketing and Customer Experience each add an objection handling section right after getting a customer started. Data Infrastructure adds a data-maturity appendix at the end.
 
           Self-driving is a capability, not a SKU. There's no self-driving line item to add to a plan. So when a customer asks to buy it, keep the conversation on the use case it serves and the product it runs on. Write it lowercase and hyphenated, and keep the customer's product as the subject: we make their product self-driving. Never say PostHog is a self-driving product.
+
+          No SKU doesn't mean no cost. Self-driving is charged in AI credits, based on effort, for both reports and pull requests. The research behind a report is where most of the value is, so that's what the customer pays for.
         instructionContent:
           - body: Use cases are how we sell. Products are how we bill. Billing, metering, and packaging don't change. What changes is how you talk about it, how you organize around it, and how you measure adoption.
             type: callout
@@ -188,6 +190,9 @@ concepts:
           - Product Analytics is primary for Product Intelligence, secondary for Growth,
             AI, and Customer Experience.
           - Feature Flags is primary for Release Engineering and secondary for Growth & Marketing.
+          - Experiments is primary for Release Engineering too, not Product Intelligence or Growth.
+            It's secondary in four use cases: Product Intelligence, AI/LLM Observability,
+            Growth & Marketing, and Customer Experience.
           - Error Tracking is primary for Observability, secondary for AI/LLM Observability
             and Customer Experience.
           - Web Analytics, Marketing Analytics, and Workflows are primary for Growth & Marketing.
@@ -354,11 +359,13 @@ concepts:
 
           Two replay patterns point somewhere else. If an account records lots of sessions but rarely watches them, pitch Replay Vision: its AI scanners read the recordings and tag the ones where users got stuck, so the team stops paying to record sessions nobody has time to watch. If the team watches replays and files tickets by hand, pitch self-driving: the step between "we saw the problem" and "someone fixed it" is all manual today.
 
-          Frame self-driving carefully for a product audience. An error has an obvious right answer, so it turns into a merged pull request fast. A product finding, like "users hesitate on the plan picker," needs a human call about what the product should do, so it usually arrives as a needs-input report, not code. That's fine: reports are free, and only pull requests are billed. To a PM, the value is a prioritized queue of investigated problems with the evidence attached, not an agent that redesigns their onboarding.
+          Frame self-driving carefully for a product audience. An error has an obvious right answer, so it turns into a merged pull request fast. A product finding, like "users hesitate on the plan picker," needs a human call about what the product should do, so it usually arrives as a needs-input report, not code. That's not a weakness. The research behind a report is where most of the value is, and it's what self-driving charges for, in AI credits based on effort. To a PM, the value is a prioritized queue of investigated problems with the evidence attached, not an agent that redesigns their onboarding.
 
           One gap to know: PostHog has no native in-app guides or tooltips. When a team needs tooltip or modal onboarding, tell them to keep a dedicated tool like Appcues or Pendo for that UX, and use PostHog for the analytics and experimentation around it.
 
           For B2B accounts, Group Analytics is a significant upsell opportunity — it answers "which companies are most engaged?" not just "which users."
+
+          Heatmaps are the thing UX teams ask for by name when they compare PostHog to Hotjar. They cover clickmaps, scrollmaps, and rageclick detection through the toolbar. Scope the request against the plan before you promise it: the free plan covers 3 pages, and pay-as-you-go unlocks unlimited pages.
 
           Set the evaluation timeline up front. A Product Intelligence evaluation should show value from analytics and replay in 1 to 2 weeks: instrument the core flow, build the main funnel and retention view, and turn on replay for key flows. Experiments are the exception. They need enough traffic to reach statistical significance, so their timeline varies with the customer's volume.
         instructionContent:
@@ -583,6 +590,10 @@ concepts:
 
           - Eppo: Warehouse-native experimentation with advanced statistics.
             PostHog doesn't require a data warehouse and has integrated replay.
+            If a prospect repeats Eppo's claim that only Eppo runs experiments on
+            warehouse data, counter it: PostHog supports warehouse-backed experiment
+            metrics too. Eppo's real edge is narrower. It's purpose-built for
+            warehouse-native teams with an established dbt or Snowflake practice.
 
           - Split.io: More mature enterprise integrations. PostHog has better pricing
             and broader platform.
@@ -1396,6 +1407,8 @@ concepts:
           1. Release Engineering → Product Intelligence: "Engineers use PostHog for releases. Has the product team seen the analytics?" Engineering champion introduces product team.
 
           2. Growth & Marketing → Release Engineering: "Growth team started experiments. Engineering already implementing flags — have they considered using flags for all releases?" Growth champions engineering adoption.
+
+          That bridge runs both ways. When the growth team started the experiments and engineering implemented the flags, the account can look like a Release Engineering account. Don't stop at engineering. Expand the growth side: the next step for the growth team is Web Analytics and Marketing Analytics for attribution. The pitch: "Your growth team started the experiments. Have they explored Web Analytics and Marketing Analytics for attribution?"
 
           3. Product Intelligence → Growth & Marketing: "Product team uses PostHog. Has the growth team seen Web Analytics and attribution?"
 
