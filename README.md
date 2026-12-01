@@ -2,6 +2,8 @@
 
 Build courses with lessons, practice questions, and scheduled review.
 
+[![Graspful MCP server](https://glama.ai/mcp/servers/willwearing/graspful/badges/score.svg)](https://glama.ai/mcp/servers/willwearing/graspful)
+
 Graspful stores academies, courses, and brand configuration in YAML files. You or an external agent, such as Claude or Codex, author the content through CLI commands or MCP tools. The CLI creates draft scaffolds. The author supplies the source material, writes the lessons and questions, and reviews the facts before publication.
 
 Learners work through explanations, examples, and questions. Their answers update progress estimates. Prerequisites guide lesson order, and the system schedules later review.
