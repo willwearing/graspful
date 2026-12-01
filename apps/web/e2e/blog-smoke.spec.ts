@@ -84,6 +84,28 @@ test.describe("Blog smoke tests", () => {
     ).toBeVisible();
   });
 
+  test("/blog/git-based-course-authoring loads with heading, Article JSON-LD and links", async ({ page }) => {
+    const path = "/blog/git-based-course-authoring";
+    const res = await page.goto(path);
+    expect(res?.status()).toBe(200);
+    await expect(page.getByRole("heading", { level: 1 }).first()).toContainText(
+      /git-based course authoring/i,
+    );
+    const jsonLd = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(jsonLd.some((text) => text.includes('"@type":"Article"'))).toBe(true);
+    await expect(page.locator('a[href="/docs/course-schema"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/docs/review-gate"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/docs/cli"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/docs/quickstart"]').first()).toBeVisible();
+  });
+
+  test("/docs/course-schema links to the Git-based authoring post", async ({ page }) => {
+    await page.goto("/docs/course-schema");
+    await expect(
+      page.locator('main a[href="/blog/git-based-course-authoring"]').first(),
+    ).toBeVisible();
+  });
+
   test("unknown blog slugs return 404", async ({ page }) => {
     const res = await page.goto("/blog/does-not-exist");
     expect(res?.status()).toBe(404);

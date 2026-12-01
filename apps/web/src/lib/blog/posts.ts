@@ -93,6 +93,24 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "employee onboarding training with ai",
     ],
   },
+  {
+    slug: "git-based-course-authoring",
+    title: "Git-Based Course Authoring: Version Control for Courses",
+    heading: "Git-based course authoring: how to keep a course in version control",
+    description:
+      "Keep the course as a text file in Git, review each change as a diff, run validate and review in CI, and publish on merge. Real commands, real output and a workflow you can copy.",
+    summary:
+      "Three ways to author a course in Git, a CI workflow you can copy, and what happens to learner progress when you push an update.",
+    publishedAt: "2026-12-01",
+    updatedAt: "2026-12-01",
+    keywords: [
+      "git-based course authoring",
+      "version control for elearning",
+      "course as code",
+      "elearning version control",
+      "course authoring ci cd",
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
