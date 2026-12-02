@@ -106,6 +106,27 @@ test.describe("Blog smoke tests", () => {
     ).toBeVisible();
   });
 
+  test("/blog/mcp-servers-for-course-creation loads with heading, Article JSON-LD and links", async ({ page }) => {
+    const path = "/blog/mcp-servers-for-course-creation";
+    const res = await page.goto(path);
+    expect(res?.status()).toBe(200);
+    await expect(page.getByRole("heading", { level: 1 }).first()).toContainText(
+      /mcp servers for course creation/i,
+    );
+    const jsonLd = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(jsonLd.some((text) => text.includes('"@type":"Article"'))).toBe(true);
+    await expect(page.locator('a[href="/docs/mcp"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/docs/review-gate"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/docs/how-it-works"]').first()).toBeVisible();
+  });
+
+  test("/docs/mcp links to the course creation MCP comparison", async ({ page }) => {
+    await page.goto("/docs/mcp");
+    await expect(
+      page.locator('main a[href="/blog/mcp-servers-for-course-creation"]').first(),
+    ).toBeVisible();
+  });
+
   test("unknown blog slugs return 404", async ({ page }) => {
     const res = await page.goto("/blog/does-not-exist");
     expect(res?.status()).toBe(404);

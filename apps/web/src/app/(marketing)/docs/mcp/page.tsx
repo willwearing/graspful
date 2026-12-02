@@ -470,6 +470,7 @@ The returned YAML includes brand identity, theme, landing page sections (hero, f
         <div className="grid gap-3 sm:grid-cols-2">
           {[
             { href: "/blog/turn-docs-into-a-course-with-claude-code", label: "Walkthrough: turn your docs into a course with Claude Code" },
+            { href: "/blog/mcp-servers-for-course-creation", label: "Compare MCP servers for course creation" },
             { href: "/docs/quickstart", label: "Quickstart: build your first course" },
             { href: "/docs/review-gate", label: "Review gate: the checks a course must pass" },
             { href: "/docs/cli", label: "CLI reference" },
