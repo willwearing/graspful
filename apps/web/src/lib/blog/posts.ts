@@ -111,6 +111,24 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "course authoring ci cd",
     ],
   },
+  {
+    slug: "mcp-servers-for-course-creation",
+    title: "MCP Servers for Course Creation: 5 Options Compared",
+    heading: "MCP servers for course creation: what each one builds",
+    description:
+      "Course creation MCP servers let Claude Code, Cursor or ChatGPT build a course. They differ in output: SCORM packages, hosted mini courses, a self-hosted tutor, or adaptive courses with spaced review.",
+    summary:
+      "Five tools compared from their own pages, which one fits which job, and the Graspful MCP tools in the order an agent uses them.",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+    keywords: [
+      "course creation mcp server",
+      "mcp server for building courses",
+      "claude code course mcp",
+      "ai agent course builder",
+      "scorm mcp server",
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

@@ -38,6 +38,9 @@ describe("sitemap", () => {
     expect(
       urls.some((url) => url.endsWith("/blog/git-based-course-authoring")),
     ).toBe(true);
+    expect(
+      urls.some((url) => url.endsWith("/blog/mcp-servers-for-course-creation")),
+    ).toBe(true);
     expect(urls.some((url) => url.includes("/sign-up"))).toBe(false);
     expect(urls.some((url) => url.includes("/sign-in"))).toBe(false);
   });
