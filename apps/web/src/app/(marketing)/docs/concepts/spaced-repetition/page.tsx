@@ -31,7 +31,7 @@ export default function SpacedRepetitionPage() {
   return (
     <DocPage
       title="Spaced Repetition"
-      description="Graspful uses the FIRe (Fractional Implicit Repetition) algorithm to schedule reviews. FIRe is built for knowledge graphs — it gives credit for implicit practice through encompassing edges, so students spend less time drilling basics they already exercise through advanced work."
+      description="Graspful uses the FIRe (Fractional Implicit Repetition) algorithm to schedule reviews. FIRe is built for knowledge graphs: it gives credit for implicit practice through encompassing edges, so students spend less time drilling basics they already exercise through advanced work."
     >
 
       {/* The spacing effect */}
@@ -44,8 +44,8 @@ export default function SpacedRepetitionPage() {
         </p>
         <p className="mt-3 text-sm text-muted-foreground">
           The optimal spacing increases as memory strengthens. First review
-          after 1 day. Then 3 days. Then 7, 14, 30. Each successful review
-          extends the interval. This is the core principle behind systems like
+          after 1 day. Then 3 days. Then 7, 14, 30. Successful reviews
+          extend the interval. This is the core principle behind systems like
           Anki, SuperMemo, and Graspful&apos;s review scheduling.
         </p>
       </DocSection>
@@ -53,27 +53,25 @@ export default function SpacedRepetitionPage() {
       {/* Exponential forgetting */}
       <DocSection title="Exponential forgetting" headingId="forgetting">
         <p className="mt-2 text-muted-foreground">
-          Graspful models memory as an exponential decay function. After mastering
-          a concept, the estimated retention drops over time:
+          Graspful stores a memory value from 0 to 1 for each concept a student
+          has practiced. Memory decays over time with a half-life equal to the
+          concept&apos;s current review interval:
         </p>
         <p className="mt-3 text-sm text-muted-foreground">
           <code className="rounded-md bg-muted px-1.5 py-0.5 text-sm font-mono">
-            retention = 0.5 ^ (days_since_review / interval)
+            memory = memory * 0.5 ^ (days_since_practice / interval)
           </code>
         </p>
         <p className="mt-3 text-sm text-muted-foreground">
-          When{" "}
-          <code className="rounded-md bg-muted px-1.5 py-0.5 text-sm font-mono">
-            days_since_review
-          </code>{" "}
-          equals the interval, retention is exactly 0.5 — a coin flip. When
-          days is zero (just reviewed), retention is 1.0. When days exceeds the
-          interval, retention drops below 0.5 and continues toward zero.
+          After one full interval without practice, memory is half of what it
+          was. After two intervals it is a quarter. Right after practice, no
+          decay applies.
         </p>
         <p className="mt-3 text-sm text-muted-foreground">
-          The memory decay service runs this calculation before every task
-          selection session. Any concept whose retention drops below 0.6
-          transitions from{" "}
+          Graspful runs this calculation before it picks the next task. A
+          mastered concept is due for a standard review when its memory is
+          below 0.5, and for an urgent review when its memory is below 0.3.
+          Decay alone does not change the mastery state. A concept moves from{" "}
           <code className="rounded-md bg-muted px-1.5 py-0.5 text-sm font-mono">
             mastered
           </code>{" "}
@@ -81,33 +79,28 @@ export default function SpacedRepetitionPage() {
           <code className="rounded-md bg-muted px-1.5 py-0.5 text-sm font-mono">
             needs_review
           </code>{" "}
-          and re-enters the{" "}
-          <Link
-            href="/docs/concepts/knowledge-graph#frontier"
-            className="text-primary hover:underline"
-          >
-            frontier
-          </Link>
-          .
+          when the student scores under 60% on a review, or answers a problem
+          on that concept incorrectly.
         </p>
       </DocSection>
 
       {/* FIRe Algorithm */}
       <DocSection title="The FIRe algorithm" headingId="fire">
         <p className="mt-2 text-muted-foreground">
-          FIRe — Fractional Implicit Repetition — is Graspful&apos;s spaced
-          repetition algorithm. It extends standard spaced repetition with two
-          key innovations: early-repetition discounting and implicit repetition
-          through the knowledge graph.
+          FIRe (Fractional Implicit Repetition) is Graspful&apos;s spaced
+          repetition algorithm. It extends standard spaced repetition in two
+          ways: early-repetition discounting and implicit repetition through
+          the knowledge graph.
         </p>
 
         <h3 className="text-lg font-semibold text-foreground mt-6" id="interval-schedule">
           Interval schedule
         </h3>
         <p className="mt-2 text-muted-foreground">
-          FIRe uses a fixed interval ladder. Each successful review advances the
-          concept to the next rung. Each failure drops it back one rung (minimum
-          rung 0).
+          FIRe keeps a repetition number for each concept. The number can be
+          fractional. Its whole part selects a rung on a fixed interval ladder,
+          so 3.4 means rung 3 and a 14-day interval. A passed review raises the
+          number. A failed review lowers it, and it never goes below 0.
         </p>
         <CodeBlock language="yaml" title="interval-schedule.yaml">
           {`# FIRe interval ladder (in days)
@@ -121,46 +114,48 @@ interval_schedule:
   - 120    # rung 6: review in 4 months
   - 240    # rung 7: review in 8 months (max)
 
-# Example concept review state:
-concept_review:
+# Example concept state (illustrative):
+concept_state:
   concept_id: ohms-law
-  current_rung: 3           # interval = 14 days
-  last_reviewed: "2026-03-10"
-  next_review: "2026-03-24"  # 14 days later
-  retention: 0.52            # getting close to threshold`}
+  rep_num: 3.4               # whole part 3 = rung 3
+  interval: 14               # days
+  last_practiced_at: "2026-03-10"
+  memory: 0.52               # a standard review is due below 0.5`}
         </CodeBlock>
 
         <h3 className="text-lg font-semibold text-foreground mt-6" id="early-repetition">
           Early-repetition discounting
         </h3>
         <p className="mt-2 text-muted-foreground">
-          Not all reviews are equally valuable. Reviewing a concept when
-          retention is still high (say, 0.95) provides less memory benefit than
-          reviewing when retention has dropped to 0.6. FIRe accounts for this.
+          A review is worth more when the student has started to forget. FIRe
+          scales the credit from every review by how much memory has faded:
         </p>
         <p className="mt-3 text-sm text-muted-foreground">
-          When a concept is reviewed before its scheduled date, FIRe applies a
-          discount based on current retention. The higher the retention at review
-          time, the less credit the review gets toward advancing the interval
-          rung.
+          <code className="rounded-md bg-muted px-1.5 py-0.5 text-sm font-mono">
+            credit = review_score * (1 - memory)
+          </code>
+        </p>
+        <p className="mt-3 text-sm text-muted-foreground">
+          The review score is the share of review problems answered correctly.
+          A review passes at 60% or higher. The credit is added to memory, and
+          the credit times the student&apos;s speed on that concept is added to
+          the repetition number. The scale is continuous:
         </p>
         <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
           <li>
-            - <strong>Retention &gt; 0.9:</strong> Review earns 0.25x credit —
-            the student remembers fine, this review barely helped
+            - <strong>Memory 0.95:</strong> a perfect review earns 0.05. The
+            student still remembers, so the review adds little.
           </li>
           <li>
-            - <strong>Retention 0.7 - 0.9:</strong> Review earns 0.5x credit —
-            some benefit, but the timing wasn&apos;t ideal
+            - <strong>Memory 0.7:</strong> a perfect review earns 0.3.
           </li>
           <li>
-            - <strong>Retention 0.5 - 0.7:</strong> Review earns 1.0x credit —
-            optimal spacing, full benefit
+            - <strong>Memory 0.5:</strong> a perfect review earns 0.5. This is
+            the point where a standard review becomes due.
           </li>
           <li>
-            - <strong>Retention &lt; 0.5:</strong> Review still earns 1.0x
-            credit, but the interval rung may drop because the student waited
-            too long
+            - <strong>Memory 0.3:</strong> a perfect review earns 0.7. Below
+            this point the review is urgent.
           </li>
         </ul>
 
@@ -168,25 +163,25 @@ concept_review:
           Decay penalty on failure
         </h3>
         <p className="mt-2 text-muted-foreground">
-          When a student fails a review (answers incorrectly), FIRe applies a
-          decay penalty proportional to how much they&apos;ve forgotten. The
-          lower the retention at failure time, the bigger the penalty.
+          When a student fails a review (under 60% correct), FIRe applies a
+          penalty that grows with how much they have forgotten. Memory drops by
+          0.5 * (1 - memory). The repetition number drops by
+          0.5 * speed * (1 - memory)^2.
         </p>
         <p className="mt-3 text-sm text-muted-foreground">
-          Failing at retention 0.3 (waited way too long) drops the interval rung
-          by 2. Failing at retention 0.6 (close to schedule) drops it by 1. This
-          prevents a single bad day from destroying months of progress while
-          still penalizing genuine forgetting.
+          At speed 1.0, a failure at memory 0.6 lowers the repetition number by
+          0.08. A failure at memory 0.3 lowers it by about 0.25. The largest
+          possible drop is 0.5, at memory 0. One bad day costs part of a rung,
+          and repeated failures on a forgotten concept shorten the interval.
         </p>
       </DocSection>
 
       {/* Implicit repetition */}
       <DocSection title="Implicit repetition via encompassing edges" headingId="implicit-repetition">
         <p className="mt-2 text-muted-foreground">
-          This is FIRe&apos;s key innovation. In a traditional spaced repetition
-          system, every concept must be reviewed independently. In Graspful,
-          practicing an advanced concept automatically counts as partial review
-          of its foundations — through{" "}
+          In a traditional spaced repetition system, every concept is reviewed
+          on its own. In Graspful, practicing an advanced concept also counts
+          as partial review of its foundations, through{" "}
           <Link
             href="/docs/concepts/knowledge-graph#encompassing-edges"
             className="text-primary hover:underline"
@@ -197,18 +192,20 @@ concept_review:
         </p>
         <p className="mt-3 text-sm text-muted-foreground">
           When a student correctly answers a Circuit Analysis problem, FIRe
-          traces the encompassing edges and credits each ancestor concept
-          proportionally. This means foundational concepts get reviewed
-          implicitly as the student practices advanced material — no separate
-          flashcard drill required.
+          follows the encompassing edges and credits each concept it reaches,
+          in proportion to the edge weight. A concept receives implicit credit
+          only when the student&apos;s speed on it is 1.0 or higher. A wrong
+          answer sends a smaller negative update along the same edges.
         </p>
 
         <h3 className="text-lg font-semibold text-foreground mt-6" id="weight-product">
           Weight product calculation
         </h3>
         <p className="mt-2 text-muted-foreground">
-          Implicit repetition credit is the product of encompassing weights
-          along the path. Multi-hop credit diminishes multiplicatively:
+          Implicit credit is the product of the encompassing weights along the
+          path, times the credit from the practiced problem. FIRe walks the
+          graph breadth-first and credits each concept once, on the first path
+          that reaches it:
         </p>
         <CodeBlock language="yaml" title="implicit-repetition-example.yaml">
           {`# Knowledge graph edges:
@@ -223,75 +220,63 @@ concept_review:
 # When the student practices Circuit Analysis:
 
 implicit_credit:
-  # Direct encompassing edges:
+  # Direct encompassing edges are visited first:
   - target: ohms-law
     weight: 0.8              # direct edge from circuit-analysis
-    credit: "0.8× review"
-
   - target: voltage
     weight: 0.6              # direct edge from circuit-analysis
-    credit: "0.6× review"
 
-  # Multi-hop credit (circuit-analysis → ohms-law → voltage):
-  # The direct path (0.6) already exceeds the multi-hop path (0.8 × 0.6 = 0.48)
-  # FIRe uses the MAXIMUM credit across all paths, so voltage gets 0.6×
+  # The two-hop path (circuit-analysis -> ohms-law -> voltage)
+  # would be worth 0.8 x 0.6 = 0.48. Voltage was already credited
+  # through its direct edge, so the two-hop path is skipped.
 
-  # Final credit applied:
+  # Final weights applied:
   final:
     - concept: ohms-law
-      credit: 0.8            # 80% of a full review
+      weight: 0.8            # 0.8 x the credit from the practiced problem
     - concept: voltage
-      credit: 0.6            # 60% of a full review (max of direct 0.6 vs hop 0.48)`}
+      weight: 0.6            # 0.6 x the credit from the practiced problem`}
         </CodeBlock>
         <p className="mt-3 text-sm text-muted-foreground">
-          Implicit credit is combined with early-repetition discounting. If
-          Ohm&apos;s Law has retention 0.95, the 0.8x implicit credit is
-          further discounted to 0.8 x 0.25 = 0.2x — the student barely
-          benefits because they already remember it well.
+          The size of the credit follows the memory of the concept the student
+          practiced. A correct answer on Circuit Analysis at memory 0.4 is
+          worth 1 - 0.4 = 0.6. Ohm&apos;s Law then gains 0.8 x 0.6 = 0.48 on
+          its memory (capped at 1) and on its repetition number.
         </p>
       </DocSection>
 
       {/* Memory decay service */}
       <DocSection title="Memory decay service" headingId="decay-service">
         <p className="mt-2 text-muted-foreground">
-          The memory decay service runs before every task selection call. It
-          recalculates retention for all mastered concepts and transitions any
-          that fall below the threshold to{" "}
-          <code className="rounded-md bg-muted px-1.5 py-0.5 text-sm font-mono">
-            needs_review
-          </code>
-          .
-        </p>
-        <p className="mt-3 text-sm text-muted-foreground">
-          The service checks three things:
+          The memory decay service runs before Graspful picks the next task or
+          builds a study session. It recalculates memory for every concept the
+          student has practiced in the academy.
         </p>
         <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
           <li>
-            - <strong>Retention calculation:</strong> For each mastered concept,
-            compute{" "}
+            - <strong>Decay calculation:</strong> For each practiced concept,
+            multiply memory by{" "}
             <code className="rounded-md bg-muted px-1.5 py-0.5 text-sm font-mono">
               0.5 ^ (days / interval)
             </code>{" "}
-            using the current interval rung
+            using the concept&apos;s current interval
           </li>
           <li>
-            - <strong>Implicit credit offset:</strong> If the concept received
-            implicit repetition credit from recent advanced practice, that
-            credit is subtracted from the elapsed days before computing decay
+            - <strong>Implicit credit:</strong> Credit from advanced practice
+            is added to memory and to the repetition number when the practice
+            happens, so the next decay starts from the higher value
           </li>
           <li>
-            - <strong>Threshold check:</strong> If retention &lt; 0.6, the
-            concept moves to{" "}
-            <code className="rounded-md bg-muted px-1.5 py-0.5 text-sm font-mono">
-              needs_review
-            </code>{" "}
-            and enters the frontier with high priority
+            - <strong>Review thresholds:</strong> The task selector reads the
+            decayed memory. Below 0.3 is an urgent review. From 0.3 to 0.5 is
+            a standard review
           </li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
-          Review tasks are prioritized over new learning in the task selection
-          queue. A student won&apos;t advance to new material if there are
-          overdue reviews on prerequisite concepts.
+          Urgent reviews come before new lessons in the task queue. Standard
+          reviews are scheduled after the lessons that are ready at the
+          frontier, so a student keeps learning new material while memory is
+          only moderately faded.
         </p>
       </DocSection>
 
@@ -304,17 +289,17 @@ implicit_credit:
         </p>
         <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
           <li>
-            - <strong>Foundational concepts rarely need explicit review</strong>{" "}
-            — they get constantly exercised through advanced practice via
+            - <strong>Foundational concepts rarely need explicit review</strong>:{" "}
+            they get constantly exercised through advanced practice via
             encompassing edges
           </li>
           <li>
-            - <strong>Leaf concepts (no dependents) need the most review</strong>{" "}
-            — nothing exercises them implicitly, so they follow the standard
+            - <strong>Leaf concepts (no dependents) need the most review</strong>:{" "}
+            nothing exercises them implicitly, so they follow the standard
             interval schedule
           </li>
           <li>
-            - <strong>Mid-graph concepts get partial credit</strong> — some
+            - <strong>Mid-graph concepts get partial credit:</strong> some
             implicit review from above, but may still need occasional explicit
             review depending on edge weights
           </li>
@@ -323,7 +308,7 @@ implicit_credit:
           For course authors, this means encompassing edges directly affect the
           student experience. Well-connected graphs with accurate weights
           produce less review burden. Disconnected graphs with no encompassing
-          edges behave like traditional flashcard systems — every concept needs
+          edges behave like traditional flashcard systems: every concept needs
           independent review.
         </p>
       </DocSection>
@@ -331,10 +316,9 @@ implicit_credit:
       {/* Configuring spaced repetition */}
       <DocSection title="Configuration" headingId="configuration">
         <p className="mt-2 text-muted-foreground">
-          FIRe parameters are tuned at the platform level and generally
-          don&apos;t need per-course adjustment. The main lever for course
-          authors is the quality of encompassing edges — accurate weights
-          produce better implicit repetition.
+          FIRe parameters are set at the platform level. The main lever for
+          course authors is the quality of encompassing edges: accurate
+          weights produce better implicit repetition.
         </p>
         <CodeBlock language="yaml" title="encompassing-weights-guide.yaml">
           {`# Encompassing weight guide for course authors:
@@ -360,7 +344,7 @@ concepts:
       - concept: distributive-property
         weight: 0.5
 
-      # It exercises basic arithmetic, but only slightly —
+      # It exercises basic arithmetic, but only slightly:
       # the cognitive load is on the algebraic structure
       - concept: arithmetic-operations
         weight: 0.3`}
