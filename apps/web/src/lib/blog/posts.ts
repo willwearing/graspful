@@ -129,6 +129,24 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "scorm mcp server",
     ],
   },
+  {
+    slug: "how-to-create-an-adaptive-learning-course",
+    title: "How to Create an Adaptive Learning Course: Worked Example",
+    heading: "How to create an adaptive learning course",
+    description:
+      "Split the subject into small concepts, map which concept needs which, and write 3 or more questions per step at two difficulty levels. A platform then picks each learner's start, order and reviews.",
+    summary:
+      "What the author writes and what the platform decides, with a real 15-concept course file, the placement test rules and real review output.",
+    publishedAt: "2026-12-04",
+    updatedAt: "2026-12-04",
+    keywords: [
+      "how to create an adaptive learning course",
+      "adaptive learning course",
+      "adaptive course design",
+      "build an adaptive course",
+      "adaptive learning path",
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

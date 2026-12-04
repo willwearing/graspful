@@ -127,6 +127,28 @@ test.describe("Blog smoke tests", () => {
     ).toBeVisible();
   });
 
+  test("/blog/how-to-create-an-adaptive-learning-course loads with heading, Article JSON-LD and links", async ({ page }) => {
+    const path = "/blog/how-to-create-an-adaptive-learning-course";
+    const res = await page.goto(path);
+    expect(res?.status()).toBe(200);
+    await expect(page.getByRole("heading", { level: 1 }).first()).toContainText(
+      /adaptive learning course/i,
+    );
+    const jsonLd = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(jsonLd.some((text) => text.includes('"@type":"Article"'))).toBe(true);
+    await expect(page.locator('a[href="/docs/concepts/adaptive-diagnostics"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/docs/concepts/knowledge-graph"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/docs/review-gate"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/docs/quickstart"]').first()).toBeVisible();
+  });
+
+  test("/docs/concepts/adaptive-diagnostics links to the adaptive course guide", async ({ page }) => {
+    await page.goto("/docs/concepts/adaptive-diagnostics");
+    await expect(
+      page.locator('main a[href="/blog/how-to-create-an-adaptive-learning-course"]').first(),
+    ).toBeVisible();
+  });
+
   test("unknown blog slugs return 404", async ({ page }) => {
     const res = await page.goto("/blog/does-not-exist");
     expect(res?.status()).toBe(404);
