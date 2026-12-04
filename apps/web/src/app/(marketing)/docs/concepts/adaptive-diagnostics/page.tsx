@@ -372,6 +372,13 @@ diagnostic_result:
             <ArrowRight className="h-3.5 w-3.5 text-primary" />
             <span>Spaced Repetition and the FIRe algorithm</span>
           </Link>
+          <Link
+            href="/blog/how-to-create-an-adaptive-learning-course"
+            className="group flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <ArrowRight className="h-3.5 w-3.5 text-primary" />
+            <span>Guide: create an adaptive learning course</span>
+          </Link>
         </div>
       </Callout>
     </DocPage>
