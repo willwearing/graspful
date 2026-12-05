@@ -452,6 +452,7 @@ export type LandingCtaLocation =
     | "blog_post_primary"
     | "blog_post_secondary"
     | "docs_api_key"
+    | "docs_next_step"
     | "bottom"
     | "footer";
 
