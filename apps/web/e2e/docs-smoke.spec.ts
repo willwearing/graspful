@@ -69,6 +69,12 @@ test.describe("Docs Pages Smoke Tests", () => {
     ).toBeVisible();
   });
 
+  test("docs/course-schema ends with next steps to quickstart and sign-up", async ({ page }) => {
+    await page.goto("/docs/course-schema");
+    await expect(page.locator('main a[href="/docs/quickstart"]', { hasText: "Quickstart: build your first course" })).toBeVisible();
+    await expect(page.locator('main a[href="/sign-up"]', { hasText: "Create free account" })).toBeVisible();
+  });
+
   for (const path of ["/docs/mcp", "/docs/quickstart", "/docs/course-creation-guide"]) {
     test(`${path} links to the docs-to-course walkthrough`, async ({ page }) => {
       await page.goto(path);

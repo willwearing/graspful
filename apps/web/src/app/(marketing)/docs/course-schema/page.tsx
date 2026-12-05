@@ -4,6 +4,8 @@ import { DocPage } from "@/components/docs/doc-page";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CodeBlock, InlineCode } from "@/components/docs/code-block";
+import { ArrowRight } from "lucide-react";
+import { TrackedMarketingLink } from "@/components/marketing/tracked-marketing-link";
 
 export const metadata: Metadata = {
   title: "Course Schema — Graspful Docs",
@@ -471,6 +473,31 @@ concepts:
           </Link>
           .
         </p>
+      </Callout>
+
+      <Callout as="section" className="mt-16 p-8" title="Next steps">
+        <p className="mt-2 text-sm text-muted-foreground">
+          Scaffold, validate and review a course on your machine with no
+          account. You need an account to import and publish it.
+        </p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          {[
+            { href: "/docs/quickstart", label: "Quickstart: build your first course" },
+            { href: "/sign-up", label: "Create free account to import and publish" },
+            { href: "/docs/review-gate", label: "Review gate: the checks a course must pass" },
+            { href: "/blog/how-to-create-an-adaptive-learning-course", label: "Walkthrough: create an adaptive learning course" },
+          ].map(({ href, label }) => (
+            <TrackedMarketingLink
+              key={href}
+              href={href}
+              location="docs_next_step"
+              className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+            >
+              <ArrowRight className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+              <span>{label}</span>
+            </TrackedMarketingLink>
+          ))}
+        </div>
       </Callout>
     </DocPage>
   );
