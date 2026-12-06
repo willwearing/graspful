@@ -147,6 +147,24 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "adaptive learning path",
     ],
   },
+  {
+    slug: "how-to-create-an-exam-prep-course",
+    title: "How to Create an Exam Prep Course: A Worked Example",
+    heading: "How to create an exam prep course",
+    description:
+      "Start from the official syllabus, split each subject into small concepts, map which needs which, and write exam-style questions at two or more difficulties. Then add practice exams per section.",
+    summary:
+      "A real licensing exam prep course file: 109 concepts from a state syllabus, the prerequisite map, real review output and section exam rules.",
+    publishedAt: "2026-12-05",
+    updatedAt: "2026-12-05",
+    keywords: [
+      "how to create an exam prep course",
+      "exam prep course",
+      "create a test prep course",
+      "licensing exam prep course",
+      "certification exam prep course",
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

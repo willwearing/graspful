@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import { AddSpacedRepetitionToAnOnlineCourse } from "./posts/add-spaced-repetition-to-an-online-course";
 import { TurnSopsIntoOnboardingTraining } from "./posts/turn-sops-into-onboarding-training";
 import { AiGeneratedCourseQualityChecklist } from "./posts/ai-generated-course-quality-checklist";
+import { HowToCreateAnExamPrepCourse } from "./posts/how-to-create-an-exam-prep-course";
 import { HowToCreateAnAdaptiveLearningCourse } from "./posts/how-to-create-an-adaptive-learning-course";
 import { GitBasedCourseAuthoring } from "./posts/git-based-course-authoring";
 import { McpServersForCourseCreation } from "./posts/mcp-servers-for-course-creation";
@@ -16,4 +17,5 @@ export const BLOG_POST_CONTENT: Record<string, ComponentType> = {
   "git-based-course-authoring": GitBasedCourseAuthoring,
   "mcp-servers-for-course-creation": McpServersForCourseCreation,
   "how-to-create-an-adaptive-learning-course": HowToCreateAnAdaptiveLearningCourse,
+  "how-to-create-an-exam-prep-course": HowToCreateAnExamPrepCourse,
 };

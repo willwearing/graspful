@@ -149,6 +149,26 @@ test.describe("Blog smoke tests", () => {
     ).toBeVisible();
   });
 
+  test("/blog/how-to-create-an-exam-prep-course loads with heading, Article JSON-LD and links", async ({ page }) => {
+    const path = "/blog/how-to-create-an-exam-prep-course";
+    const res = await page.goto(path);
+    expect(res?.status()).toBe(200);
+    await expect(page.getByRole("heading", { level: 1 }).first()).toContainText(
+      /exam prep course/i,
+    );
+    const jsonLd = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(jsonLd.some((text) => text.includes('"@type":"Article"'))).toBe(true);
+    await expect(page.locator('a[href="/docs/review-gate"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/docs/course-schema"]').first()).toBeVisible();
+  });
+
+  test("/docs/concepts/learning-staircase links to the exam prep guide", async ({ page }) => {
+    await page.goto("/docs/concepts/learning-staircase");
+    await expect(
+      page.locator('main a[href="/blog/how-to-create-an-exam-prep-course"]').first(),
+    ).toBeVisible();
+  });
+
   test("unknown blog slugs return 404", async ({ page }) => {
     const res = await page.goto("/blog/does-not-exist");
     expect(res?.status()).toBe(404);

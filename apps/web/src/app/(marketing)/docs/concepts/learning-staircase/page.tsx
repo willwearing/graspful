@@ -228,6 +228,16 @@ export default function LearningStaircasePage() {
           understanding. A student might master each concept in isolation but
           struggle when concepts are mixed. The exam catches this.
         </p>
+        <p className="mt-2 text-muted-foreground">
+          For a worked example with a real licensing course, see{" "}
+          <Link
+            href="/blog/how-to-create-an-exam-prep-course"
+            className="text-primary hover:underline"
+          >
+            how to create an exam prep course
+          </Link>
+          .
+        </p>
       </DocSection>
 
       {/* YAML example */}
