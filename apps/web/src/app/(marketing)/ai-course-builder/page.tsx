@@ -316,6 +316,15 @@ graspful review course.yaml
             </section>
           ))}
         </div>
+        <p className="mt-6 text-center text-sm leading-6 text-muted-foreground">
+          To see a chat-style draft scored and fixed, read{" "}
+          <Link
+            href="/blog/can-chatgpt-create-a-course"
+            className="font-medium text-primary underline underline-offset-4"
+          >
+            can ChatGPT create a course?
+          </Link>
+        </p>
       </section>
 
       <section className="border-t border-border/40 bg-[#07111f]">
