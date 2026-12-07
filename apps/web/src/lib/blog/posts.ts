@@ -165,6 +165,24 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "certification exam prep course",
     ],
   },
+  {
+    slug: "can-chatgpt-create-a-course",
+    title: "Can ChatGPT Create a Course? What It Does and Misses",
+    heading: "Can ChatGPT create a course?",
+    description:
+      "Yes, ChatGPT can draft an outline, lessons and quiz questions. It doesn't check order, practice depth or question alignment, or run the course. Here is a real chat-style draft scored 6/10, and the fix to 10/10.",
+    summary:
+      "A chat-style course draft run through 10 quality checks: what failed, how we fixed it, and a workflow that uses ChatGPT for the first draft.",
+    publishedAt: "2026-12-07",
+    updatedAt: "2026-12-07",
+    keywords: [
+      "can chatgpt create a course",
+      "create a course with chatgpt",
+      "chatgpt course creation",
+      "ai course creator chatgpt",
+      "use chatgpt to make an online course",
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
