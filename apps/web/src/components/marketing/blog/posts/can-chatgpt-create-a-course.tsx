@@ -245,6 +245,12 @@ validate and graspful review after each concept and fix every failure.`}</Code>
         <code>graspful import course.yaml --org your-org --publish</code> puts
         the course live.
       </P>
+      <P>
+        Working from NotebookLM instead? Read{" "}
+        <A href="/blog/can-notebooklm-create-a-course">
+          can NotebookLM create a course?
+        </A>
+      </P>
     </>
   );
 }

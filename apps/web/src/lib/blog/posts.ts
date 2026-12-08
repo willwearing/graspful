@@ -183,6 +183,24 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "use chatgpt to make an online course",
     ],
   },
+  {
+    slug: "can-notebooklm-create-a-course",
+    title: "Can NotebookLM Create a Course? What It Does and Misses",
+    heading: "Can NotebookLM create a course?",
+    description:
+      "Not on its own. NotebookLM makes flashcards, quizzes and study guides from your sources, but it doesn't order lessons, track each learner's mastery or schedule reviews. Here is a flashcard set scored 7/10 as a course, and the fix to 10/10.",
+    summary:
+      "What NotebookLM makes, what a course needs on top, and a real flashcard set turned into a course that passes 10 checks.",
+    publishedAt: "2026-12-08",
+    updatedAt: "2026-12-08",
+    keywords: [
+      "can notebooklm create a course",
+      "notebooklm course creation",
+      "notebooklm create a course",
+      "turn notebooklm into a course",
+      "notebooklm flashcards to course",
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
