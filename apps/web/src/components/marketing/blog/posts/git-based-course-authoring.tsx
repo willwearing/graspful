@@ -312,7 +312,11 @@ jobs:
       <Code>{`graspful import courses/sql-fundamentals.yaml --org your-org --replace --archive-missing`}</Code>
       <P>
         So the rule for authors is short: edit in place, keep IDs stable, and
-        treat a removal as a decision that needs its own flag.
+        treat a removal as a decision that needs its own flag. The{" "}
+        <A href="/blog/update-a-course-without-losing-learner-progress">
+          course update guide
+        </A>{" "}
+        lists what each kind of edit does to learner progress.
       </P>
 
       <H2 id="agents">Where an AI agent fits</H2>
