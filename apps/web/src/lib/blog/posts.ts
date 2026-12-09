@@ -201,6 +201,24 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "notebooklm flashcards to course",
     ],
   },
+  {
+    slug: "update-a-course-without-losing-learner-progress",
+    title: "How to Update a Course Without Losing Learner Progress",
+    heading: "How to update a course without losing learner progress",
+    description:
+      "Keep every lesson and question ID stable and edit the content behind it in place. Renamed or deleted IDs are what lose progress. Here is what each edit does, a real rename that passes validation, and a one-line check.",
+    summary:
+      "What each kind of course edit does to learner progress, a real rename the import blocks, and a git check for removed IDs.",
+    publishedAt: "2026-12-09",
+    updatedAt: "2026-12-09",
+    keywords: [
+      "update course without losing learner progress",
+      "update online course content",
+      "update elearning course after launch",
+      "course versioning learner progress",
+      "republish course keep progress",
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

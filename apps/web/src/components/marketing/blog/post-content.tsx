@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import { CanChatgptCreateACourse } from "./posts/can-chatgpt-create-a-course";
 import { CanNotebooklmCreateACourse } from "./posts/can-notebooklm-create-a-course";
+import { UpdateACourseWithoutLosingLearnerProgress } from "./posts/update-a-course-without-losing-learner-progress";
 import { AddSpacedRepetitionToAnOnlineCourse } from "./posts/add-spaced-repetition-to-an-online-course";
 import { TurnSopsIntoOnboardingTraining } from "./posts/turn-sops-into-onboarding-training";
 import { AiGeneratedCourseQualityChecklist } from "./posts/ai-generated-course-quality-checklist";
@@ -22,4 +23,5 @@ export const BLOG_POST_CONTENT: Record<string, ComponentType> = {
   "how-to-create-an-exam-prep-course": HowToCreateAnExamPrepCourse,
   "can-chatgpt-create-a-course": CanChatgptCreateACourse,
   "can-notebooklm-create-a-course": CanNotebooklmCreateACourse,
+  "update-a-course-without-losing-learner-progress": UpdateACourseWithoutLosingLearnerProgress,
 };
