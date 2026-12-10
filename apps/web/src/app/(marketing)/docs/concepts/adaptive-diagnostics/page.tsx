@@ -9,7 +9,7 @@ import { ArrowRight } from "lucide-react";
 export const metadata: Metadata = {
   title: "Adaptive Diagnostics — Graspful Docs",
   description:
-    "How Graspful's adaptive diagnostic uses MEPE question selection and evidence propagation to efficiently map a student's existing knowledge in 20-60 questions.",
+    "How Graspful's placement diagnostic picks each question by expected information gain, spreads each answer through the prerequisite graph, and stops at 60 questions or sooner.",
   keywords: [
     "adaptive diagnostic",
     "MEPE",
@@ -24,79 +24,80 @@ export const metadata: Metadata = {
   },
 };
 
+const code = "rounded-md bg-muted px-1.5 py-0.5 text-sm font-mono";
+
 export default function AdaptiveDiagnosticsPage() {
   return (
     <DocPage
       title="Adaptive Diagnostics"
-      description="When a student starts a course, Graspful doesn&apos;t make them begin at the beginning. The adaptive diagnostic efficiently maps what they already know — typically in 20 to 60 questions — so they can skip ahead to where they actually need to learn."
+      description="When a learner joins an academy, Graspful offers a placement diagnostic before they study. It asks about one concept at a time, picks the question that should teach it the most about the learner, and stops after 60 questions or sooner, so the learner can skip what they already know."
     >
 
       {/* Purpose */}
       <DocSection title="Why run a diagnostic?" headingId="purpose">
         <p className="mt-2 text-muted-foreground">
-          A 40-hour course might have 80+ concepts. A student who already knows
-          half the material shouldn&apos;t have to prove it by grinding through
-          40 hours of basics. The diagnostic solves this by asking a small
-          number of strategically chosen questions and using the knowledge graph
-          to infer mastery across related concepts.
+          A large academy can have hundreds of concepts. A learner who already
+          knows half of them shouldn&apos;t have to prove it by working through
+          every lesson. The diagnostic asks a small number of chosen questions
+          and uses the prerequisite graph to infer what the learner knows about
+          concepts it never asked about.
         </p>
         <p className="mt-3 text-sm text-muted-foreground">
-          The result is a personalized starting point. After the diagnostic, the
-          student&apos;s{" "}
+          The result is a personal starting point. After the diagnostic, the
+          learner&apos;s{" "}
           <Link
             href="/docs/concepts/knowledge-graph#frontier"
             className="text-primary hover:underline"
           >
             knowledge frontier
           </Link>{" "}
-          reflects what they actually know, not an assumption that they know
-          nothing.
+          reflects what they know, not an assumption that they know nothing.
+          The diagnostic covers every published course in the academy, and it
+          asks about each concept at most once.
         </p>
       </DocSection>
 
       {/* BKT Engine */}
-      <DocSection title="The BKT engine" headingId="bkt-engine">
+      <DocSection title="The BKT update" headingId="bkt-engine">
         <p className="mt-2 text-muted-foreground">
-          The diagnostic uses the same{" "}
+          The diagnostic tracks one number per concept: P(L), the probability
+          that the learner has learned it. It uses the{" "}
           <Link
             href="/docs/concepts/mastery-learning#bkt"
             className="text-primary hover:underline"
           >
             Bayesian Knowledge Tracing
           </Link>{" "}
-          model as the learning engine. Each concept starts with a prior
-          P(Learned) and is updated after every response using Bayes&apos; rule
-          with slip and guess parameters.
+          update. Each concept starts at the learner&apos;s current mastery, or
+          0.5 if they have none, and changes after every answer.
         </p>
         <p className="mt-3 text-sm text-muted-foreground">
-          The key difference from normal learning sessions: the diagnostic
-          doesn&apos;t teach. There are no instructions, worked examples, or
-          feedback. It&apos;s purely assessment — the goal is to gather
-          information as efficiently as possible.
+          The diagnostic doesn&apos;t teach. It shows no lessons or worked
+          examples. It only gathers evidence.
         </p>
 
         <h3 className="text-lg font-semibold text-foreground mt-6" id="update-mechanics">
-          Update mechanics
+          Update rules
         </h3>
-        <p className="mt-2 text-muted-foreground">
-          For each question answered, the engine:
-        </p>
         <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
           <li>
-            - Computes the posterior P(Learned | response) using Bayes&apos;
-            rule with the concept&apos;s slip and guess parameters
+            - <strong>Bayes&apos; rule with fixed slip and guess:</strong> slip
+            is 0.1. Guess is 0.2 for multiple choice and 0.05 for fill in the
+            blank. From P(L) = 0.5, a correct multiple-choice answer moves P(L)
+            to 0.82 and a wrong one moves it to 0.11.
           </li>
           <li>
-            - Applies the learning transition P(T) — even in a diagnostic,
-            the student might learn from the question itself
+            - <strong>Slow correct answers count for less:</strong> if a correct
+            answer takes more than 20 seconds, the gain is scaled down by 0.2
+            for every extra 10 seconds, to no less than 30% of the full gain.
           </li>
           <li>
-            - Propagates evidence to related concepts through the graph
-            (see below)
+            - <strong>&quot;I don&apos;t know&quot; counts as wrong:</strong>{" "}
+            the wrong-answer update is applied, then P(L) is multiplied by 0.8.
           </li>
           <li>
-            - Recalculates uncertainty across all concepts to inform the next
-            question selection
+            - <strong>The answer spreads through the graph:</strong> see
+            evidence propagation below.
           </li>
         </ul>
       </DocSection>
@@ -104,247 +105,246 @@ export default function AdaptiveDiagnosticsPage() {
       {/* MEPE Selector */}
       <DocSection title="MEPE: Maximum Expected Posterior Entropy reduction" headingId="mepe">
         <p className="mt-2 text-muted-foreground">
-          The MEPE selector picks the next question by asking: &quot;Which
-          question would reduce my overall uncertainty about this student the
-          most?&quot; It&apos;s a greedy information-gain strategy.
+          The MEPE selector picks the next concept by asking: &quot;Which
+          question would reduce my total uncertainty about this learner the
+          most?&quot; It&apos;s a greedy information-gain rule.
         </p>
 
         <h3 className="text-lg font-semibold text-foreground mt-6" id="how-mepe-works">
           How it works
         </h3>
         <p className="mt-2 text-muted-foreground">
-          For each candidate question, MEPE simulates two outcomes — correct and
-          incorrect — and computes the expected reduction in total entropy
-          (uncertainty) across all concepts. The question with the highest
-          expected entropy reduction wins.
+          Uncertainty is the binary entropy of P(L), summed over every concept.
+          For each concept not yet asked about, MEPE simulates a correct and a
+          wrong answer, applies the BKT update and the graph propagation for
+          each, and weights the two results by how likely each answer is. The
+          concept with the largest expected drop in total entropy wins. Then
+          the diagnostic picks one of that concept&apos;s practice problems at
+          random.
         </p>
         <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
           <li>
-            - <strong>High-uncertainty concepts get priority:</strong> If
-            P(Learned) is near 0.5, the system is maximally uncertain. A
-            question about that concept is highly informative.
+            - <strong>Uncertain concepts score high:</strong> entropy peaks at
+            P(L) = 0.5, so a concept near 0.5 has the most to gain.
           </li>
           <li>
-            - <strong>Hub concepts are extra valuable:</strong> A concept with
-            many dependents or encompassing edges propagates more information
-            through the graph when answered, making it a high-value target.
+            - <strong>Well-connected concepts score high:</strong> an answer on
+            a concept with many prerequisites or dependents also moves those
+            concepts, so its expected drop is larger.
           </li>
           <li>
-            - <strong>Already-certain concepts are skipped:</strong> If
-            P(Learned) is near 0 or 1, asking about that concept won&apos;t
-            change much. MEPE naturally avoids wasting questions on them.
+            - <strong>Settled concepts score low:</strong> near 0 or 1 there is
+            little entropy left to remove.
           </li>
         </ul>
 
         <CodeBlock language="yaml" title="mepe-selection-example.yaml">
-          {`# Diagnostic session state (simplified)
-#
-# After 5 questions, the engine has:
+          {`# Diagnostic state (simplified)
+# Entropy is binary entropy in bits (max 1.0 at P(L) = 0.5)
 diagnostic_session:
   questions_answered: 5
-  concept_states:
+  concepts:
     - concept: voltage
-      p_learned: 0.92        # high confidence — mastered
-      entropy: 0.12
+      p_learned: 0.92
+      entropy: 0.40
     - concept: current
-      p_learned: 0.88        # high confidence — mastered
-      entropy: 0.18
-    - concept: ohms-law
-      p_learned: 0.51        # maximum uncertainty!
-      entropy: 0.69
-    - concept: circuit-analysis
-      p_learned: 0.35        # uncertain
-      entropy: 0.63
-    - concept: kirchhoffs-laws
-      p_learned: 0.40        # uncertain
-      entropy: 0.67
+      p_learned: 0.88
+      entropy: 0.53
+    - concept: ohms-law          # prerequisites: voltage, current
+      p_learned: 0.51
+      entropy: 1.00
+    - concept: circuit-analysis  # prerequisite: ohms-law
+      p_learned: 0.35
+      entropy: 0.93
+    - concept: kirchhoffs-laws   # prerequisite: ohms-law
+      p_learned: 0.40
+      entropy: 0.97
 
-# MEPE picks ohms-law next because:
-# 1. It has the highest entropy (0.69)
-# 2. It has encompassing edges to voltage and current
-#    (propagates evidence downward)
-# 3. circuit-analysis depends on it
-#    (the answer will shift circuit-analysis too)`}
+# ohms-law is a strong pick:
+# 1. Its own entropy is the highest (1.00)
+# 2. A correct answer raises voltage and current (its prerequisites)
+# 3. A wrong answer lowers circuit-analysis and kirchhoffs-laws
+#    (its dependents)
+# MEPE computes the expected drop for every candidate and takes
+# the largest.`}
         </CodeBlock>
       </DocSection>
 
       {/* Evidence Propagation */}
       <DocSection title="Evidence propagation" headingId="evidence-propagation">
         <p className="mt-2 text-muted-foreground">
-          When a student answers a question, the information doesn&apos;t just
-          update one concept — it ripples through the knowledge graph. This is
-          what makes the diagnostic efficient: one question can update many
-          concepts simultaneously.
+          One answer updates more than one concept. The diagnostic walks the
+          prerequisite edges from the tested concept and adjusts every concept
+          it reaches. The effect gets weaker by a factor of 0.85 per hop.
         </p>
 
         <h3 className="text-lg font-semibold text-foreground mt-6" id="downward-propagation">
-          Downward propagation (correct answers)
+          Correct answers raise prerequisites
         </h3>
         <p className="mt-2 text-muted-foreground">
-          If a student answers a question about Circuit Analysis correctly, that
-          is evidence they also know its prerequisites. The system propagates a
-          positive update to Ohm&apos;s Law, Voltage, and Current — weighted by
-          the encompassing edges.
+          If a learner gets Circuit Analysis right, that is evidence they know
+          what it builds on. Each prerequisite, and each prerequisite of those,
+          is raised to at least the new P(L) × 0.85<sup>hops</sup>. It is never
+          lowered.
         </p>
         <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
           <li>
-            - A correct answer on Circuit Analysis with an encompassing weight
-            of 0.8 to Ohm&apos;s Law applies 80% of the normal positive update
-            to Ohm&apos;s Law
+            - Circuit Analysis goes from 0.5 to 0.82 on a correct
+            multiple-choice answer
           </li>
           <li>
-            - If no encompassing edge exists but a prerequisite edge does, a
-            smaller default credit (0.3) is applied
+            - Ohm&apos;s Law (1 hop) is raised to at least 0.82 × 0.85 = 0.70
           </li>
           <li>
-            - Propagation is recursive through the graph, with diminishing
-            weight at each hop
+            - Voltage and Current (2 hops) are raised to at least 0.82 × 0.72
+            = 0.59
           </li>
         </ul>
 
         <h3 className="text-lg font-semibold text-foreground mt-6" id="upward-propagation">
-          Upward propagation (incorrect answers)
+          Wrong answers lower dependents
         </h3>
         <p className="mt-2 text-muted-foreground">
-          If a student gets a question wrong, that is evidence they may also
-          struggle with dependent concepts. The system propagates a negative
-          signal upward to concepts that list the failed concept as a
-          prerequisite.
+          If a learner gets Ohm&apos;s Law wrong, they probably don&apos;t know
+          the concepts that build on it either. Each dependent is capped at the
+          new P(L) + (1 − new P(L)) × (1 − 0.85<sup>hops</sup>). It is never
+          raised.
         </p>
         <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
           <li>
-            - If a student fails an Ohm&apos;s Law question, Circuit Analysis
-            (which requires Ohm&apos;s Law) receives a negative update
+            - Ohm&apos;s Law goes from 0.5 to 0.11 on a wrong multiple-choice
+            answer
           </li>
           <li>
-            - The reasoning: if you don&apos;t know the prerequisite, you
-            probably don&apos;t know the dependent concept either
+            - Circuit Analysis (1 hop) is capped at 0.11 + 0.89 × 0.15 = 0.24
           </li>
           <li>
-            - The negative update is smaller than the direct update — it&apos;s
-            evidence, not proof
+            - A concept 2 hops away is capped at 0.11 + 0.89 × 0.28 = 0.36
           </li>
         </ul>
+        <p className="mt-3 text-sm text-muted-foreground">
+          Propagation follows prerequisite edges only. Encompassing edges
+          don&apos;t affect the diagnostic; they drive{" "}
+          <Link
+            href="/docs/concepts/spaced-repetition"
+            className="text-primary hover:underline"
+          >
+            review credit
+          </Link>{" "}
+          later.
+        </p>
       </DocSection>
 
       {/* Stopping Criteria */}
       <DocSection title="Stopping criteria" headingId="stopping-criteria">
         <p className="mt-2 text-muted-foreground">
-          The diagnostic doesn&apos;t always ask the same number of questions.
-          It stops when one of these conditions is met:
+          A concept counts as uncertain while its P(L) is between 0.2 and 0.8.
+          The diagnostic stops as soon as one of these is true:
         </p>
         <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
           <li>
-            - <strong>Hard cap (60 questions):</strong> The diagnostic never
-            exceeds 60 questions regardless of remaining uncertainty. This
-            prevents fatigue.
+            - <strong>Hard cap:</strong> 60 questions have been asked.
           </li>
           <li>
-            - <strong>Diminishing returns (after 20 questions):</strong> After
-            the 20th question, the engine checks whether fewer than 5 concepts
-            remain uncertain (entropy &gt; 0.5). If so, it stops — the
-            remaining uncertainty isn&apos;t worth more questions.
+            - <strong>Nothing uncertain:</strong> no concept is between 0.2 and
+            0.8.
           </li>
           <li>
-            - <strong>Full convergence:</strong> If every concept has entropy
-            below 0.3 (high confidence in either mastered or unmastered), the
-            diagnostic stops immediately.
+            - <strong>Diminishing returns:</strong> at least 20 questions have
+            been asked and fewer than 5 concepts are uncertain.
+          </li>
+          <li>
+            - <strong>Nothing left to ask:</strong> every concept has been
+            asked about, or the next concept has no practice problem.
           </li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
-          In practice, most diagnostics converge in 25-40 questions for a
-          course with 80 concepts. Students who know everything finish faster
-          (correct answers propagate broadly). Students who know nothing also
-          finish faster (a few wrong answers quickly establish the baseline).
-          Students with patchy knowledge take the longest because the graph
-          boundaries are harder to map.
+          The question count isn&apos;t fixed. A small academy can finish in a
+          handful of questions. An academy with many uncertain concepts can run
+          to the 60-question cap.
         </p>
       </DocSection>
 
       {/* Speed Bootstrapping */}
       <DocSection title="Speed bootstrapping with IRT" headingId="speed-bootstrapping">
         <p className="mt-2 text-muted-foreground">
-          The diagnostic also estimates how fast each student learns, not just
-          what they already know. It uses Item Response Theory (IRT) parameters
-          — specifically response time and accuracy patterns — to initialize a
-          per-concept learning velocity.
+          When the diagnostic ends, Graspful also gives the learner a starting
+          speed. It fits one ability score to the learner&apos;s right and
+          wrong answers with a one-parameter Item Response Theory (IRT) model,
+          clamped to −4 to 4.
         </p>
         <p className="mt-3 text-sm text-muted-foreground">
-          A student who answers quickly and correctly on foundational concepts
-          gets a higher initial P(T) (learning rate) for related advanced
-          concepts. This means the learning engine will require fewer practice
-          problems before declaring mastery — the system adapts its pacing to
-          the student&apos;s speed.
+          Each concept&apos;s starting speed is e<sup>(ability − difficulty)</sup>,
+          where difficulty is the concept&apos;s engine difficulty value (0 by
+          default; it is separate from the{" "}
+          <code className={code}>difficulty</code> field in course YAML). The
+          speed uncertainty is set to 250 (new learners start at 350), so later practice keeps
+          tuning it. Response time is not part of this fit; it only discounts
+          slow correct answers in the BKT update.
         </p>
 
-        <CodeBlock language="yaml" title="diagnostic-output.yaml">
-          {`# What the diagnostic produces for the learning engine:
+        <CodeBlock language="yaml" title="diagnostic-result.yaml">
+          {`# How final P(L) maps to the learner's starting state (simplified)
 diagnostic_result:
-  student_id: "stu_abc123"
-  course_id: "electrical-fundamentals"
-  questions_asked: 32
-  duration_seconds: 840
-
-  concept_states:
+  questions_asked: 23
+  concepts:
     - concept: voltage
       p_learned: 0.95
-      mastery_state: mastered
-      learning_velocity: 1.2     # learns 20% faster than average
-
-    - concept: current
-      p_learned: 0.91
-      mastery_state: mastered
-      learning_velocity: 1.1
-
+      classification: mastered               # P(L) >= 0.8
+      starting_state: mastered
     - concept: ohms-law
-      p_learned: 0.78
-      mastery_state: in_progress  # close but not mastered
-      learning_velocity: 1.0
-
+      p_learned: 0.70
+      classification: conditionally_mastered # 0.5 to 0.8
+      starting_state: in_progress
     - concept: circuit-analysis
-      p_learned: 0.15
-      mastery_state: unstarted
-      learning_velocity: 0.9
-
+      p_learned: 0.30
+      classification: partially_known        # 0.2 to 0.5
+      starting_state: in_progress
     - concept: kirchhoffs-laws
-      p_learned: 0.08
-      mastery_state: unstarted
-      learning_velocity: 0.85    # harder topic, slower expected pace
-
-  # The student's frontier after diagnostic:
-  # [ohms-law] — prerequisites mastered, not yet mastered itself
-  # voltage and current are already mastered
-  # circuit-analysis and kirchhoffs-laws are blocked by ohms-law`}
+      p_learned: 0.10
+      classification: unknown                # below 0.2
+      starting_state: unstarted`}
         </CodeBlock>
       </DocSection>
 
-      {/* Diagnostic in course YAML */}
-      <DocSection title="Diagnostic configuration" headingId="diagnostic-config">
+      {/* What authors control */}
+      <DocSection title="What course authors control" headingId="diagnostic-config">
         <p className="mt-2 text-muted-foreground">
-          Diagnostics are enabled by default for all courses. You can customize
-          the behavior in the course YAML:
+          Course YAML has no diagnostic settings. The thresholds on this page
+          are fixed in the engine and apply to every academy. You shape the
+          diagnostic through the course itself:
         </p>
-        <CodeBlock language="yaml" title="diagnostic-config.yaml">
-          {`course:
-  id: electrical-fundamentals
-  name: Electrical Fundamentals
-  estimatedHours: 12
-  version: "2026.1"
-  diagnostic:
-    enabled: true           # default: true
-    minQuestions: 15         # default: 20
-    maxQuestions: 45         # default: 60
-    convergenceThreshold: 5 # stop after min if < N uncertain concepts
-    skipForBeginners: false  # if true, skip diagnostic for brand-new topics`}
-        </CodeBlock>
+        <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+          <li>
+            - <strong>Prerequisite edges:</strong> they decide how far one
+            answer travels. A missing edge means the diagnostic can&apos;t infer
+            across it. See the{" "}
+            <Link
+              href="/docs/concepts/knowledge-graph"
+              className="text-primary hover:underline"
+            >
+              knowledge graph
+            </Link>
+            .
+          </li>
+          <li>
+            - <strong>Practice problems:</strong> the diagnostic only asks
+            non-archived practice problems from published courses, not review variants. A
+            concept without one can&apos;t be asked about.
+          </li>
+          <li>
+            - <strong>Problem type:</strong> a correct fill-in-the-blank answer
+            raises P(L) more than a correct multiple-choice answer, because the
+            guess rate is lower (0.05 vs 0.2).
+          </li>
+        </ul>
         <p className="mt-3 text-sm text-muted-foreground">
-          For courses targeting complete beginners (e.g., &quot;Introduction to
-          Programming&quot;), consider setting{" "}
-          <code className="rounded-md bg-muted px-1.5 py-0.5 text-sm font-mono">
-            skipForBeginners: true
-          </code>{" "}
-          to skip the diagnostic entirely and start everyone at the root
-          concepts.
+          See the{" "}
+          <Link href="/docs/course-schema" className="text-primary hover:underline">
+            course schema
+          </Link>{" "}
+          for the fields, and run{" "}
+          <code className={code}>graspful review</code> before you import.
         </p>
       </DocSection>
 

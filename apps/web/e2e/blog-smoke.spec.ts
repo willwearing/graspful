@@ -149,6 +149,14 @@ test.describe("Blog smoke tests", () => {
     ).toBeVisible();
   });
 
+  test("/docs/concepts/adaptive-diagnostics documents the real engine rules", async ({ page }) => {
+    await page.goto("/docs/concepts/adaptive-diagnostics");
+    const main = page.locator("main");
+    await expect(main).toContainText("Course YAML has no diagnostic settings");
+    await expect(main).toContainText("between 0.2 and 0.8");
+    await expect(main).not.toContainText("skipForBeginners");
+  });
+
   test("/blog/how-to-create-an-exam-prep-course loads with heading, Article JSON-LD and links", async ({ page }) => {
     const path = "/blog/how-to-create-an-exam-prep-course";
     const res = await page.goto(path);
