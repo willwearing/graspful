@@ -39,6 +39,9 @@ describe("sitemap", () => {
       urls.some((url) => url.endsWith("/blog/git-based-course-authoring")),
     ).toBe(true);
     expect(
+      urls.some((url) => url.endsWith("/blog/free-training-platform-for-a-small-team")),
+    ).toBe(true);
+    expect(
       urls.some((url) => url.endsWith("/blog/mcp-servers-for-course-creation")),
     ).toBe(true);
     expect(
