@@ -103,14 +103,21 @@ graspful review course.yaml`}
         <h3 className="mt-4 font-semibold" id="terminal-signup">Sign up from a terminal</h3>
         <p className="mt-2 text-muted-foreground">
           Use an email inbox you can read. The terminal flow uses Bash, curl, and jq.
-          If your email is already confirmed, skip to the API key request.
         </p>
         <CodeBlock language="bash">
-          {`export GRASPFUL_EMAIL=you@example.com
-read -rsp 'Graspful password (at least 8 characters): ' GRASPFUL_PASSWORD
-export GRASPFUL_PASSWORD
+          {`graspful_email=you@example.com
+read -rsp 'Graspful password (at least 8 characters): ' graspful_password
 
-jq -nc '{email: env.GRASPFUL_EMAIL, password: env.GRASPFUL_PASSWORD}' |
+graspful_auth_payload() {
+  printf '%s\\0%s' "$graspful_email" "$graspful_password" |
+    jq -Rs 'split("\\u0000") | {email: .[0], password: .[1]}'
+}`}
+        </CodeBlock>
+        <p className="mt-3 text-muted-foreground">
+          If your email is already confirmed, skip sign-up and request an API key below.
+        </p>
+        <CodeBlock language="bash">
+          {`graspful_auth_payload |
   curl --fail-with-body -sS https://graspful.ai/api/auth/signup \\
     -H 'Content-Type: application/json' --data-binary @-`}
         </CodeBlock>
@@ -130,10 +137,10 @@ unset GRASPFUL_CONFIRM_URL`}
           An HTTP 401 means you should check your password and email confirmation.
         </p>
         <CodeBlock language="bash">
-          {`credentials=$(jq -nc '{email: env.GRASPFUL_EMAIL, password: env.GRASPFUL_PASSWORD}' |
+          {`credentials=$(graspful_auth_payload |
   curl --fail-with-body -sS https://api.graspful.ai/api/v1/auth/login \\
     -H 'Content-Type: application/json' --data-binary @-)
-unset GRASPFUL_PASSWORD
+unset graspful_password
 
 GRASPFUL_API_KEY=$(jq -er '.apiKey' <<< "$credentials")
 GRASPFUL_ORG=$(jq -er '.orgSlug' <<< "$credentials")
