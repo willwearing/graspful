@@ -251,6 +251,13 @@ graspful import refunds.yaml --org your-org --replace --archive-missing`}</Code>
         <A href="/docs/quickstart">quickstart</A> has every command in one
         place.
       </P>
+      <P>
+        Training a small team or contractors on a tight budget? See{" "}
+        <A href="/blog/free-training-platform-for-a-small-team">
+          how to build a free training platform for a small team
+        </A>
+        .
+      </P>
     </>
   );
 }

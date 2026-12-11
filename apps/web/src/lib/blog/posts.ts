@@ -219,6 +219,24 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "republish course keep progress",
     ],
   },
+  {
+    slug: "free-training-platform-for-a-small-team",
+    title: "Free Training Platform for a Small Team, Built With AI",
+    heading: "How to build a free training platform for a small team or contractors",
+    description:
+      "Use a free platform where an AI agent writes the course from your own docs, then give each person a login, quizzes, progress and spaced reviews. Here is what Graspful does today, what it doesn't, and the exact commands.",
+    summary:
+      "What a small team needs from a training platform, an honest fit table, and a three-day plan from docs to a live academy.",
+    publishedAt: "2026-12-11",
+    updatedAt: "2026-12-11",
+    keywords: [
+      "free training platform for small business",
+      "training platform for small team",
+      "contractor training platform",
+      "free employee training software",
+      "build a training academy with ai",
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

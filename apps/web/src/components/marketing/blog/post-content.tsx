@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import { FreeTrainingPlatformForASmallTeam } from "./posts/free-training-platform-for-a-small-team";
 import { CanChatgptCreateACourse } from "./posts/can-chatgpt-create-a-course";
 import { CanNotebooklmCreateACourse } from "./posts/can-notebooklm-create-a-course";
 import { UpdateACourseWithoutLosingLearnerProgress } from "./posts/update-a-course-without-losing-learner-progress";
@@ -24,4 +25,5 @@ export const BLOG_POST_CONTENT: Record<string, ComponentType> = {
   "can-chatgpt-create-a-course": CanChatgptCreateACourse,
   "can-notebooklm-create-a-course": CanNotebooklmCreateACourse,
   "update-a-course-without-losing-learner-progress": UpdateACourseWithoutLosingLearnerProgress,
+  "free-training-platform-for-a-small-team": FreeTrainingPlatformForASmallTeam,
 };
