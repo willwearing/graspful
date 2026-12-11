@@ -25,7 +25,7 @@ The CLI and MCP accept `GRASPFUL_API_KEY` and `GRASPFUL_API_URL`. `GRASPFUL_CONF
 
 An API key belongs to one organization. The backend also checks that the key's user still has the required membership and role. A user who belongs to two organizations cannot use a key from one organization to access the other.
 
-The direct password registration and login API endpoints are development fixtures. Production disables them; use browser authentication for customer accounts.
+For browserless onboarding, [request a confirmation email and obtain an API key](https://graspful.ai/docs/quickstart#terminal-signup). Production supports `POST /api/auth/signup` on the platform site and `POST /api/v1/auth/login` on the API. The legacy `POST /api/v1/auth/register` is a development fixture and returns HTTP 410 in production.
 
 ## Roles and learner access
 

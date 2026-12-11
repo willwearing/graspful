@@ -5,10 +5,26 @@ import { cdnCacheHeaders } from "./src/lib/cdn-cache";
 
 const nextConfig: NextConfig = {
   outputFileTracingRoot: join(__dirname, "../.."),
-  outputFileTracingIncludes: { "/agents.md": ["../../CLAUDE.md"] },
+  outputFileTracingIncludes: {
+    "/agents.md": ["../../CLAUDE.md"],
+    "/api/public-markdown/**": ["./.generated/public-markdown.json"],
+  },
   transpilePackages: ["@graspful/shared", "@graspful/creator-ui"],
   async headers() {
     return cdnCacheHeaders();
+  },
+  async redirects() {
+    const docsAliases = [
+      { source: "/docs/auth-and-access", path: "/docs/quickstart", anchor: "#register" },
+      { source: "/docs/cli-reference", path: "/docs/cli" },
+      { source: "/docs/mcp-server", path: "/docs/mcp" },
+      { source: "/docs/pricing", path: "/pricing" },
+    ];
+
+    return docsAliases.flatMap(({ source, path, anchor = "" }) => [
+      { source, destination: `${path}${anchor}`, permanent: true },
+      { source: `${source}.md`, destination: `${path}.md`, permanent: true },
+    ]);
   },
   async rewrites() {
     return [

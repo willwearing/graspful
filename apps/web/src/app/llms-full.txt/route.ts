@@ -60,6 +60,8 @@ Open the URL returned by course import and test a lesson and an incorrect answer
 
 ## Authentication
 
+For terminal sign-up and an API key using email confirmation, follow https://graspful.ai/docs/quickstart#terminal-signup. The HTTP API docs and OpenAPI specification are linked from https://graspful.ai/docs/api.
+
 Local create, fill, validate, review, and describe operations work without authentication. Importing, publishing, and listing courses require an API key.
 
 - New account: install the CLI, then run \`graspful register\` in a terminal. Complete the browser authentication flow. The CLI saves a key in \`~/.graspful/credentials.json\`.

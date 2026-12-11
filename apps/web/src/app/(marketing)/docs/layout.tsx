@@ -49,6 +49,7 @@ const sidebarGroups = [
     links: [
       { href: "/docs/cli", label: "CLI Reference", icon: Terminal },
       { href: "/docs/mcp", label: "MCP Server", icon: Bot },
+      { href: "/docs/api", label: "HTTP API", icon: FileCode },
     ],
   },
   {

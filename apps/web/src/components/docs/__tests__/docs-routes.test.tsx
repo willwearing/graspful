@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
+import * as Api from "@/app/(marketing)/docs/api/page";
 import * as Billing from "@/app/(marketing)/docs/billing/page";
 import * as BrandSchema from "@/app/(marketing)/docs/brand-schema/page";
 import * as Cli from "@/app/(marketing)/docs/cli/page";
@@ -26,6 +27,7 @@ import * as Quickstart from "@/app/(marketing)/docs/quickstart/page";
 import * as ReviewGate from "@/app/(marketing)/docs/review-gate/page";
 
 const routeCases = [
+  ["/docs/api", "HTTP API", "public-request authentication publication"],
   ["/docs/billing", "Billing", "available-now paid-subscriptions"],
   ["/docs/brand-schema", "Brand Schema", "structure brand theme presets custom-colors landing seo pricing content-scope example"],
   ["/docs/cli", "CLI Reference", "graspful-register graspful-login graspful-validate graspful-create-academy graspful-create-course graspful-fill-concept graspful-review graspful-import graspful-publish graspful-describe graspful-create-brand"],
@@ -42,12 +44,13 @@ const routeCases = [
   ["/docs/glossary", "Glossary", "academy academy-part bayesian-knowledge-tracing-bkt concept course course-section diagnostic-session encompassing-edge fire knowledge-frontier knowledge-point-kp mastery-state memory mepe plateau-detection prerequisite-edge remediation repetition-number section-exam speed student-concept-state xp"],
   ["/docs/how-it-works", "How Graspful Works", "knowledge-graph adaptive-diagnostics mastery-based-progression learning-staircase spaced-repetition task-selection gamification two-yaml-workflow architecture"],
   ["/docs/mcp", "MCP Server", "api-key setup claude-code cursor codex vscode workflow tools graspful_scaffold_course graspful_fill_concept graspful_validate graspful_review_course graspful_import_course graspful_publish_course graspful_describe_course graspful_create_brand graspful_import_brand graspful_list_courses"],
-  ["/docs", "Documentation", ""],
-  ["/docs/quickstart", "Quickstart", "install authoring scaffold fill review register import publish brand"],
+  ["/docs", "Documentation", "search docs-search"],
+  ["/docs/quickstart", "Quickstart", "install authoring scaffold fill review register terminal-signup import publish brand"],
   ["/docs/review-gate", "Review gate: check an AI-generated course before publishing", "how-it-works checks scoring"],
 ] as const;
 
 const routes = new Map<string, { default: ComponentType; metadata: Metadata }>([
+  ["/docs/api", Api],
   ["/docs/billing", Billing],
   ["/docs/brand-schema", BrandSchema],
   ["/docs/cli", Cli],

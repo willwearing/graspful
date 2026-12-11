@@ -31,6 +31,9 @@ const AUTH_PAGES = ["/sign-in", "/sign-up"] as const;
 const MARKETING_ROUTES = [
   "/",
   "/pricing",
+  "/pricing.md",
+  "/docs.md",
+  "/index.md",
   "/agents",
   "/ai-course-builder",
   "/academies",
@@ -187,7 +190,10 @@ function sameDecision(a: RoutingDecision, b: RoutingDecision): boolean {
  * Set-Cookie off shared pages so Vercel's CDN can cache them.
  */
 export function routeNeedsSession(pathname: string, context: RoutingContext = {}): boolean {
-  if (!isMarketingRoute(pathname)) return true;
+  const surface = context.surface ?? "local";
+  if (!isMarketingRoute(pathname) && (surface !== "platform" || isPublicRoute(pathname, surface))) {
+    return true;
+  }
   return !sameDecision(decideRoute(pathname, true, context), decideRoute(pathname, false, context));
 }
 
@@ -243,14 +249,14 @@ export function decideRoute(
       };
     }
 
-    if (isPublicRoute(pathname, surface)) {
-      return { action: "next" };
+    if (isCreatorRoute(pathname) || isLearnerRoute(pathname) || pathname === "/settings") {
+      return {
+        action: "redirect",
+        to: redirectToHost(currentUrl, appHost, user ? "/creator" : signInPath),
+      };
     }
 
-    return {
-      action: "redirect",
-      to: redirectToHost(currentUrl, appHost, user ? "/creator" : signInPath),
-    };
+    return { action: "next" };
   }
 
   if (surface === "app") {
