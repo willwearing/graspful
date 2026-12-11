@@ -21,7 +21,8 @@ Adaptive learning platform. Multi-tenant white-label SaaS.
 
 To authenticate, do ONE of:
 1. **CLI (recommended for first-time setup):** Run `graspful register [--email <email>]` , this opens browser auth, then saves an API key to `~/.graspful/credentials.json`.
-2. **Environment variable:** Set `GRASPFUL_API_KEY=gsk_...` before starting the MCP server.
+2. **Terminal sign-up:** Use the [terminal sign-up flow](https://graspful.ai/docs/quickstart#terminal-signup) with an email inbox to obtain an API key without a browser.
+3. **Environment variable:** Set `GRASPFUL_API_KEY=gsk_...` before starting the MCP server.
 
 If you try an authenticated tool without auth, you'll get a clear error telling you to register first.
 

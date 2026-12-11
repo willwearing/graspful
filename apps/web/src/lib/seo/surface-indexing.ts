@@ -81,6 +81,11 @@ export function buildSitemapEntries(
       priority: 0.7,
     },
     {
+      url: `${baseUrl}/docs/api`,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: `${baseUrl}/docs/mcp`,
       changeFrequency: "monthly",
       priority: 0.7,

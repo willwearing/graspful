@@ -110,8 +110,12 @@ export default function MCPPage() {
           The MCP server requires an API key to import or publish. Set{" "}
           <InlineCode>GRASPFUL_API_KEY</InlineCode> or sign in with the CLI. Local scaffold, fill, validate, and review tools
           work without a key. Install the CLI first with
-          <InlineCode>bun add -g @graspful/cli</InlineCode>. You can get a key
-          through browser registration or the creator dashboard:
+          {" "}<InlineCode>bun add -g @graspful/cli</InlineCode>. Use the{" "}
+          <Link href="/docs/quickstart#terminal-signup" className="text-primary hover:underline">
+            terminal sign-up flow
+          </Link>{" "}
+          to obtain and export <InlineCode>GRASPFUL_API_KEY</InlineCode> with an email inbox.
+          You can also use the creator dashboard or browser registration:
         </p>
         <div className="mt-4 space-y-3">
           <div className="flex items-start gap-4 rounded-lg border border-border/30 bg-card px-4 py-3">

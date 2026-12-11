@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { resolvePageBrand } from "@/lib/brand/resolve";
-import { PricingSection } from "@/components/marketing/pricing";
+import { PricingContent } from "@/components/marketing/pricing-content";
 
 export async function generateMetadata(): Promise<Metadata> {
   const brand = await resolvePageBrand();
@@ -38,28 +37,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function PricingPage() {
-  return (
-    <div className="bg-background text-foreground">
-      <PricingSection headingLevel="h1" />
-      <div className="mx-auto max-w-3xl px-6 pb-16 text-center">
-        <p className="text-sm text-muted-foreground">
-          Ready to start?{" "}
-          <Link
-            href="/agents"
-            className="font-medium text-primary hover:underline"
-          >
-            See how AI agents build courses
-          </Link>{" "}
-          or{" "}
-          <Link
-            href="/docs/quickstart"
-            className="font-medium text-primary hover:underline"
-          >
-            read the quickstart guide
-          </Link>
-          .
-        </p>
-      </div>
-    </div>
-  );
+  return <PricingContent />;
 }

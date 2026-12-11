@@ -1,3 +1,4 @@
+import { DocsSearch } from "@/components/docs/docs-search";
 import { DocPage } from "@/components/docs/doc-page";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -141,6 +142,12 @@ const sectionGroups = [
           "Full reference for every graspful command: validate, import, publish, review, create, fill, describe, and login.",
       },
       {
+        href: "/docs/api",
+        icon: FileCode,
+        title: "HTTP API",
+        description: "OpenAPI specification, API key authentication, and course operations.",
+      },
+      {
         href: "/docs/mcp",
         icon: Bot,
         title: "MCP Server",
@@ -235,6 +242,10 @@ export default function DocsIndexPage() {
           Get started <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>
+
+      <DocsSearch entries={sectionGroups.flatMap(({ sections }) =>
+        sections.map(({ href, title, description }) => ({ href, title, description })),
+      )} />
 
       {sectionGroups.map((group) => (
         <div key={group.label} className="mt-12">

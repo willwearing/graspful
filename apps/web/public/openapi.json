@@ -1,0 +1,1040 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Graspful creator API",
+    "version": "1.0.0",
+    "description": "HTTP operations for creator onboarding, course review, import, and publication."
+  },
+  "servers": [
+    {
+      "url": "https://api.graspful.ai/api/v1"
+    }
+  ],
+  "security": [
+    {
+      "ApiKey": []
+    },
+    {
+      "SessionJwt": []
+    }
+  ],
+  "paths": {
+    "/brands/catalog/academies": {
+      "get": {
+        "operationId": "listPublicAcademies",
+        "summary": "List brands with public academies",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Public catalog",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CatalogBrand"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/signup": {
+      "servers": [
+        {
+          "url": "https://graspful.ai"
+        }
+      ],
+      "post": {
+        "operationId": "signUp",
+        "summary": "Request a confirmation email",
+        "description": "Complete email confirmation before requesting an API key. Existing accounts receive the same accepted response when no new confirmation is needed.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginCredentials"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Sign-up request accepted. Use the confirmation link from your inbox.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidSignupRequest"
+          },
+          "422": {
+            "$ref": "#/components/responses/SignupRejected"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "operationId": "createApiKey",
+        "summary": "Get an API key with a confirmed email and password",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginCredentials"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "New workspace-scoped API key. Save it securely.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        }
+      }
+    },
+    "/orgs/{orgId}/courses": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Organization"
+        }
+      ],
+      "get": {
+        "operationId": "listCourses",
+        "summary": "List courses in an organization",
+        "responses": {
+          "200": {
+            "description": "Visible courses. Owner and admin results include drafts.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Course"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        }
+      }
+    },
+    "/orgs/{orgId}/courses/import": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Organization"
+        }
+      ],
+      "post": {
+        "operationId": "importCourse",
+        "summary": "Import course YAML",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "yaml"
+                ],
+                "properties": {
+                  "yaml": {
+                    "type": "string",
+                    "maxLength": 1000000
+                  },
+                  "publish": {
+                    "type": "boolean",
+                    "default": false
+                  },
+                  "replace": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Replace the current import if the slug already exists."
+                  },
+                  "archiveMissing": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Archive existing content omitted from a replacement."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Import result. Read the published field before sharing the learner URL.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseImport"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          }
+        }
+      }
+    },
+    "/orgs/{orgId}/courses/review": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Organization"
+        }
+      ],
+      "post": {
+        "operationId": "reviewCourse",
+        "summary": "Run the course publication checks on a YAML draft",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "yaml"
+                ],
+                "properties": {
+                  "yaml": {
+                    "type": "string",
+                    "maxLength": 1000000
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Review result, including failed checks and warnings.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Review"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        }
+      }
+    },
+    "/orgs/{orgId}/courses/{courseId}/publish": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Organization"
+        },
+        {
+          "$ref": "#/components/parameters/CourseId"
+        }
+      ],
+      "post": {
+        "operationId": "publishCourse",
+        "summary": "Review and publish an imported course",
+        "responses": {
+          "201": {
+            "description": "Publication result. A failed review returns published: false.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Publication"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          }
+        }
+      }
+    },
+    "/orgs/{orgId}/academies/import": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Organization"
+        }
+      ],
+      "post": {
+        "operationId": "importAcademy",
+        "summary": "Import an academy and its course files",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "manifestYaml",
+                  "courseYamls"
+                ],
+                "properties": {
+                  "manifestYaml": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "courseYamls": {
+                    "type": "object",
+                    "description": "Map of manifest file paths to YAML strings.",
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  },
+                  "replace": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Replace the current import if the slug already exists."
+                  },
+                  "archiveMissing": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Archive existing content omitted from a replacement."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Imported academy and course IDs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AcademyImport"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          }
+        }
+      }
+    },
+    "/brands": {
+      "post": {
+        "operationId": "importBrand",
+        "summary": "Create or update the brand for an organization you manage",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BrandSettings"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Brand and domain verification details.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "gsk_ API key",
+        "description": "An API key scoped to the organization."
+      },
+      "SessionJwt": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "An authenticated Graspful session token."
+      }
+    },
+    "parameters": {
+      "Organization": {
+        "name": "orgId",
+        "in": "path",
+        "required": true,
+        "description": "Organization slug or UUID.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "CourseId": {
+        "name": "courseId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Course ID returned by import."
+        }
+      }
+    },
+    "schemas": {
+      "Message": {
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "properties": {
+          "statusCode": {
+            "type": "integer"
+          },
+          "message": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "LoginCredentials": {
+        "type": "object",
+        "required": [
+          "email",
+          "password"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "minLength": 8
+          }
+        }
+      },
+      "LoginResult": {
+        "type": "object",
+        "required": [
+          "apiKey",
+          "orgSlug",
+          "userId"
+        ],
+        "properties": {
+          "apiKey": {
+            "type": "string",
+            "pattern": "^gsk_"
+          },
+          "orgSlug": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "Course": {
+        "type": "object",
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "isPublished"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "isPublished": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CatalogBrand": {
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "domain",
+          "orgSlug",
+          "academies"
+        ],
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "orgSlug": {
+            "type": "string"
+          },
+          "academies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogAcademy"
+            }
+          }
+        }
+      },
+      "CatalogAcademy": {
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "courses"
+        ],
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "courseCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "publishedCourseCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "courses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          }
+        }
+      },
+      "ReviewCheck": {
+        "type": "object",
+        "required": [
+          "check",
+          "passed"
+        ],
+        "properties": {
+          "check": {
+            "type": "string"
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "details": {
+            "type": "string"
+          }
+        }
+      },
+      "Review": {
+        "type": "object",
+        "required": [
+          "passed",
+          "score",
+          "failures",
+          "warnings",
+          "stats"
+        ],
+        "properties": {
+          "passed": {
+            "type": "boolean"
+          },
+          "score": {
+            "type": "string"
+          },
+          "failures": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReviewCheck"
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReviewCheck"
+            }
+          },
+          "stats": {
+            "type": "object",
+            "properties": {
+              "concepts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kps": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "problems": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "authoredConcepts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "stubConcepts": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      },
+      "Publication": {
+        "type": "object",
+        "required": [
+          "courseId",
+          "published",
+          "url"
+        ],
+        "properties": {
+          "courseId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "published": {
+            "type": "boolean"
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "review": {
+            "$ref": "#/components/schemas/Review"
+          }
+        }
+      },
+      "CourseImport": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Publication"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "sectionCount": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "conceptCount": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "knowledgePointCount": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "problemCount": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "prerequisiteEdgeCount": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "encompassingEdgeCount": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "warnings": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "reviewFailures": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ReviewCheck"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "AcademyImport": {
+        "type": "object",
+        "required": [
+          "academyId",
+          "academySlug",
+          "courseResults"
+        ],
+        "properties": {
+          "academyId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "academySlug": {
+            "type": "string"
+          },
+          "partCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "courseCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "courseResults": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "courseId"
+              ],
+              "properties": {
+                "courseId": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              }
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "BrandSettings": {
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "domain",
+          "tagline",
+          "orgSlug",
+          "theme",
+          "landing",
+          "seo"
+        ],
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "tagline": {
+            "type": "string"
+          },
+          "orgSlug": {
+            "type": "string"
+          },
+          "logoUrl": {
+            "type": "string"
+          },
+          "faviconUrl": {
+            "type": "string"
+          },
+          "ogImageUrl": {
+            "type": "string"
+          },
+          "theme": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "landing": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "seo": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "pricing": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "contentScope": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "BrandResult": {
+        "type": "object",
+        "required": [
+          "brand",
+          "domain"
+        ],
+        "properties": {
+          "brand": {
+            "type": "object",
+            "required": [
+              "slug",
+              "domain"
+            ],
+            "properties": {
+              "slug": {
+                "type": "string"
+              },
+              "domain": {
+                "type": "string"
+              }
+            }
+          },
+          "domain": {
+            "type": "object",
+            "required": [
+              "verified"
+            ],
+            "properties": {
+              "verified": {
+                "type": "boolean"
+              },
+              "error": {
+                "type": "string"
+              },
+              "dnsInstructions": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "Request body or YAML failed validation.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "InvalidSignupRequest": {
+        "description": "Supply an email and a password of at least 8 characters.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Message"
+            }
+          }
+        }
+      },
+      "SignupRejected": {
+        "description": "Sign-up provider rejected the email or password.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Message"
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "Credentials are missing, invalid, expired, or unconfirmed.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "The credential lacks access to the organization or required role.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "The requested resource does not exist or is outside your course scope.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Conflict": {
+        "description": "A concurrent change or an existing resource prevented the request.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "TooManyRequests": {
+        "description": "Rate limit exceeded. Wait and retry.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "ServiceUnavailable": {
+        "description": "The sign-up provider is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Message"
+            }
+          }
+        }
+      }
+    }
+  }
+}

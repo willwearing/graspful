@@ -1,5 +1,7 @@
 # Graspful API Reference
 
+For HTTP requests and the OpenAPI specification, see the [HTTP API docs](https://graspful.ai/docs/api) or [download the specification](https://graspful.ai/openapi.json).
+
 Version: 0.1.0
 
 ---

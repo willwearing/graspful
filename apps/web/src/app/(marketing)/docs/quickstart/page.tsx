@@ -100,13 +100,69 @@ graspful review course.yaml`}
       </DocSection>
 
       <DocSection title="4. Register before importing" headingId="register">
+        <h3 className="mt-4 font-semibold" id="terminal-signup">Sign up from a terminal</h3>
+        <p className="mt-2 text-muted-foreground">
+          Use an email inbox you can read. The terminal flow uses Bash, curl, and jq.
+        </p>
+        <CodeBlock language="bash">
+          {`graspful_email=you@example.com
+read -rsp 'Graspful password (at least 8 characters): ' graspful_password
+
+graspful_auth_payload() {
+  printf '%s\\0%s' "$graspful_email" "$graspful_password" |
+    jq -Rs 'split("\\u0000") | {email: .[0], password: .[1]}'
+}`}
+        </CodeBlock>
+        <p className="mt-3 text-muted-foreground">
+          If your email is already confirmed, skip sign-up and request an API key below.
+        </p>
+        <CodeBlock language="bash">
+          {`graspful_auth_payload |
+  curl --fail-with-body -sS https://graspful.ai/api/auth/signup \\
+    -H 'Content-Type: application/json' --data-binary @-`}
+        </CodeBlock>
+        <p className="mt-3 text-muted-foreground">
+          HTTP 202 means the sign-up request was accepted. Copy the confirmation URL from
+          your inbox. Request it with curl to verify your email. Treat the URL as a
+          one-time secret. The response redirects to the quickstart.
+        </p>
+        <CodeBlock language="bash">
+          {`read -rsp 'Confirmation URL: ' GRASPFUL_CONFIRM_URL
+curl --fail-with-body -sS -o /dev/null "$GRASPFUL_CONFIRM_URL"
+unset GRASPFUL_CONFIRM_URL`}
+        </CodeBlock>
+        <p className="mt-3 text-muted-foreground">
+          Request an API key with the same email and password. A successful response
+          includes <code>apiKey</code>, <code>orgSlug</code>, and <code>userId</code>.
+          An HTTP 401 means you should check your password and email confirmation.
+        </p>
+        <CodeBlock language="bash">
+          {`credentials=$(graspful_auth_payload |
+  curl --fail-with-body -sS https://api.graspful.ai/api/v1/auth/login \\
+    -H 'Content-Type: application/json' --data-binary @-)
+unset graspful_password
+
+GRASPFUL_API_KEY=$(jq -er '.apiKey' <<< "$credentials")
+GRASPFUL_ORG=$(jq -er '.orgSlug' <<< "$credentials")
+export GRASPFUL_API_KEY GRASPFUL_ORG
+unset credentials
+
+curl --fail-with-body -sS -H "Authorization: Bearer $GRASPFUL_API_KEY" \\
+  "https://api.graspful.ai/api/v1/orgs/$GRASPFUL_ORG/courses"`}
+        </CodeBlock>
+        <p className="mt-3 text-muted-foreground">
+          A new workspace returns <code>[]</code>. Keep the key private and use the
+          returned organization slug in place of <code>my-org</code> below.
+          See the <Link href="/docs/api" className="text-primary hover:underline">HTTP API docs</Link> for more calls.
+        </p>
+
+        <h3 className="mt-5 font-semibold">Sign up in a browser</h3>
         <CodeBlock language="bash">
           {`graspful register --email you@example.com`}
         </CodeBlock>
         <p className="mt-3 text-muted-foreground">
-          The CLI opens browser authentication and saves an API key locally
-          when you finish. Use the organization slug returned by registration
-          in place of <code>my-org</code> below. Keep your API key private.
+          The CLI saves an API key locally when you finish browser authentication.
+          Use the organization slug returned by registration in place of <code>my-org</code> below.
         </p>
       </DocSection>
 

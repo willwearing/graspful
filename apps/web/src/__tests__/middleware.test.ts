@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { decideRoute, isPlatformLearnerRoute, isPublicRoute } from "@/lib/hosts";
+import { decideRoute, isPlatformLearnerRoute, isPublicRoute, routeNeedsSession } from "@/lib/hosts";
 
 describe("isPublicRoute", () => {
   it("marks / as public", () => {
@@ -79,6 +79,15 @@ describe("routing decisions", () => {
         currentUrl: new URL("https://graspful.ai/"),
       }),
     ).toEqual({ action: "next" });
+  });
+
+  it("leaves unknown platform paths for Next.js to render a 404", () => {
+    const platform = { surface: "platform" } as const;
+    expect(decideRoute("/missing", false, platform)).toEqual({ action: "next" });
+    expect(decideRoute("/missing", true, platform)).toEqual({ action: "next" });
+    expect(routeNeedsSession("/missing", platform)).toBe(false);
+    expect(routeNeedsSession("/creator", platform)).toBe(true);
+    expect(routeNeedsSession("/learn/example", platform)).toBe(true);
   });
 
   it("sends platform product routes to the app host", () => {

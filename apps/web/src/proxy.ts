@@ -11,6 +11,7 @@ import {
   routeNeedsSession,
   type RoutingContext,
 } from "@/lib/hosts";
+import { markdownPagePath, prefersMarkdown } from "@/lib/public-markdown";
 import { isProbePath } from "@/lib/probe-paths";
 
 /** A few bytes instead of a rendered page, for scanners and unknown hosts. */
@@ -47,14 +48,32 @@ export async function proxy(request: NextRequest) {
       return notFound();
     }
 
+    const markdownPath = surface === "platform" || surface === "local"
+      ? markdownPagePath(pathname)
+      : undefined;
+
+    if (
+      markdownPath &&
+      (request.method === "GET" || request.method === "HEAD") &&
+      request.headers.get("rsc") !== "1" &&
+      (pathname.endsWith(".md") || prefersMarkdown(request.headers.get("accept")))
+    ) {
+      const destination = request.nextUrl.clone();
+      destination.pathname = `/api/public-markdown${markdownPath === "/" ? "" : markdownPath}`;
+      destination.search = "";
+      return NextResponse.rewrite(destination);
+    }
+
     const brandId = surface === "local" ? (await resolveBrand(hostname, cookieHeader)).id : undefined;
     const routing: RoutingContext = { brandId, currentUrl: request.nextUrl, surface };
 
     if (!routeNeedsSession(pathname, routing)) {
       const decision = decideRoute(pathname, false, routing);
-      return decision.action === "redirect"
-        ? NextResponse.redirect(new URL(decision.to, request.url))
-        : NextResponse.next();
+      if (decision.action === "redirect") {
+        return NextResponse.redirect(new URL(decision.to, request.url));
+      }
+
+      return NextResponse.next();
     }
 
     const sessionCookies = createSessionCookieAdapter(request);
@@ -89,6 +108,6 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon\\.ico|manifest\\.json|images|icon|api|ingest|sitemap\\.xml|robots\\.txt|llms\\.txt|llms-full\\.txt|agents\\.md|BingSiteAuth\\.xml).*)",
+    "/((?!_next/static|_next/image|favicon\\.ico|manifest\\.json|images|icon|api|ingest|sitemap\\.xml|robots\\.txt|llms\\.txt|llms-full\\.txt|agents\\.md$|openapi\\.json$|BingSiteAuth\\.xml).*)",
   ],
 };
