@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CodeBlock } from "@/components/docs/code-block";
 import { ArrowRight } from "lucide-react";
+import { TrackedMarketingLink } from "@/components/marketing/tracked-marketing-link";
 
 export const metadata: Metadata = {
   title: { absolute: "How Graspful Works: Adaptive Courses That Track Mastery" },
@@ -387,63 +388,32 @@ graspful import js-brand.yaml`}
 
       {/* Next steps */}
       <Callout as="section" className="mt-16 p-8" title="Next steps">
-        <div className="grid gap-3 sm:grid-cols-2">
-          <Link
-            href="/docs/quickstart"
-            className="group flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <ArrowRight className="h-3.5 w-3.5 text-primary" />
-            <span>Quickstart: author, review, and publish your first course</span>
-          </Link>
-          <Link
-            href="/docs/course-creation-guide"
-            className="group flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <ArrowRight className="h-3.5 w-3.5 text-primary" />
-            <span>Course Creation Guide — in-depth authoring walkthrough</span>
-          </Link>
-          <Link
-            href="/docs/glossary"
-            className="group flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <ArrowRight className="h-3.5 w-3.5 text-primary" />
-            <span>Glossary — every term defined</span>
-          </Link>
-          <Link
-            href="/docs/course-schema"
-            className="group flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <ArrowRight className="h-3.5 w-3.5 text-primary" />
-            <span>Course Schema — full YAML reference</span>
-          </Link>
-          <Link
-            href="/docs/brand-schema"
-            className="group flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <ArrowRight className="h-3.5 w-3.5 text-primary" />
-            <span>Brand Schema — theme, pricing, and landing pages</span>
-          </Link>
-          <Link
-            href="/docs/cli"
-            className="group flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <ArrowRight className="h-3.5 w-3.5 text-primary" />
-            <span>CLI Reference — every command documented</span>
-          </Link>
-          <Link
-            href="/docs/review-gate"
-            className="group flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <ArrowRight className="h-3.5 w-3.5 text-primary" />
-            <span>Review Gate — the 10 quality checks</span>
-          </Link>
-          <Link
-            href="/docs/mcp"
-            className="group flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <ArrowRight className="h-3.5 w-3.5 text-primary" />
-            <span>MCP Server — AI agent integration</span>
-          </Link>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Scaffold, validate and review a course on your machine with no
+          account. You need an account to import and publish it.
+        </p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          {[
+            { href: "/docs/quickstart", label: "Quickstart: author, review, and publish your first course" },
+            { href: "/sign-up", label: "Create free account to import and publish" },
+            { href: "/docs/course-creation-guide", label: "Course creation guide: in-depth authoring walkthrough" },
+            { href: "/docs/glossary", label: "Glossary: every term defined" },
+            { href: "/docs/course-schema", label: "Course schema: full YAML reference" },
+            { href: "/docs/brand-schema", label: "Brand schema: theme, pricing, and landing pages" },
+            { href: "/docs/cli", label: "CLI reference: every command documented" },
+            { href: "/docs/review-gate", label: "Review gate: the 10 quality checks" },
+            { href: "/docs/mcp", label: "MCP server: AI agent integration" },
+          ].map(({ href, label }) => (
+            <TrackedMarketingLink
+              key={href}
+              href={href}
+              location="docs_next_step"
+              className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+            >
+              <ArrowRight className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+              <span>{label}</span>
+            </TrackedMarketingLink>
+          ))}
         </div>
       </Callout>
     </DocPage>
