@@ -59,6 +59,9 @@ describe("sitemap", () => {
     expect(
       urls.some((url) => url.endsWith("/blog/update-a-course-without-losing-learner-progress")),
     ).toBe(true);
+    expect(
+      urls.some((url) => url.endsWith("/blog/claude-code-course-generator")),
+    ).toBe(true);
     expect(urls.some((url) => url.includes("/sign-up"))).toBe(false);
     expect(urls.some((url) => url.includes("/sign-in"))).toBe(false);
   });
