@@ -237,6 +237,24 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "build a training academy with ai",
     ],
   },
+  {
+    slug: "claude-code-course-generator",
+    title: "Claude Code Course Generator: Skill or MCP Server?",
+    heading: "Claude Code course generator: a skill, an MCP server, or both",
+    description:
+      "A Claude Code skill tells Claude how to write a course. An MCP server gives it tools that check the course and run it for learners. Here is a skill file you can copy and the real errors the tools catch.",
+    summary:
+      "Skill vs MCP server for building courses in Claude Code, a copyable SKILL.md, and real validate and review output.",
+    publishedAt: "2026-12-12",
+    updatedAt: "2026-12-12",
+    keywords: [
+      "claude code course generator",
+      "claude code skill to create a course",
+      "claude code course builder",
+      "claude skill course creation",
+      "mcp server course generator",
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

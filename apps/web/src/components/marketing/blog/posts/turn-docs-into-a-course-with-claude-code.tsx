@@ -297,6 +297,13 @@ Stats: 37 concepts (37 authored, 0 stubs), 79 KPs, 240 problems`}</Code>
         <A href="/ai-course-builder">AI course builder overview</A> covers the
         same workflow for Cursor and Codex.
       </P>
+      <P>
+        To run this workflow as a reusable skill, see{" "}
+        <A href="/blog/claude-code-course-generator">
+          Claude Code course generator: a skill, an MCP server, or both
+        </A>
+        .
+      </P>
     </>
   );
 }
