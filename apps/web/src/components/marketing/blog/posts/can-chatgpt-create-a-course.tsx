@@ -212,6 +212,14 @@ Score: 10/10`}</Code>
         has the review schedule.
       </P>
 
+      <P>
+        Comparing other tools too? See{" "}
+        <A href="/blog/best-ai-tool-for-creating-course-content">
+          five tests to run on any AI course tool
+        </A>
+        .
+      </P>
+
       <H2 id="workflow">A workflow that uses both</H2>
       <P>
         Draft in ChatGPT if you like working in a chat. When you have an

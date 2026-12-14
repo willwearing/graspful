@@ -255,6 +255,24 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "mcp server course generator",
     ],
   },
+  {
+    slug: "best-ai-tool-for-creating-course-content",
+    title: "Best AI Tool for Creating Course Content: 5 Tests",
+    heading: "The best AI tool for creating course content: five tests to run first",
+    description:
+      "The best AI course tool depends on where the course runs and what learners must keep. Five tests to run on any tool, what Coursebox, LearningStudioAI and Synthesia say they do, and where Graspful fits.",
+    summary:
+      "Five tests for any AI course creator, a side-by-side from vendor pages, and which tool fits which job.",
+    publishedAt: "2026-12-13",
+    updatedAt: "2026-12-13",
+    keywords: [
+      "best ai tool for creating course content",
+      "best ai course creator",
+      "ai course creator comparison",
+      "which ai tool is best for course creation",
+      "ai tools for training content creation",
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

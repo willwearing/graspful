@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import { ClaudeCodeCourseGenerator } from "./posts/claude-code-course-generator";
+import { BestAiToolForCreatingCourseContent } from "./posts/best-ai-tool-for-creating-course-content";
 import { FreeTrainingPlatformForASmallTeam } from "./posts/free-training-platform-for-a-small-team";
 import { CanChatgptCreateACourse } from "./posts/can-chatgpt-create-a-course";
 import { CanNotebooklmCreateACourse } from "./posts/can-notebooklm-create-a-course";
@@ -28,4 +29,5 @@ export const BLOG_POST_CONTENT: Record<string, ComponentType> = {
   "update-a-course-without-losing-learner-progress": UpdateACourseWithoutLosingLearnerProgress,
   "free-training-platform-for-a-small-team": FreeTrainingPlatformForASmallTeam,
   "claude-code-course-generator": ClaudeCodeCourseGenerator,
+  "best-ai-tool-for-creating-course-content": BestAiToolForCreatingCourseContent,
 };
