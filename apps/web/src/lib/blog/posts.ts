@@ -273,6 +273,24 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "ai tools for training content creation",
     ],
   },
+  {
+    slug: "add-a-pre-assessment-to-an-online-course",
+    title: "How to Add a Pre-Assessment to an Online Course",
+    heading: "How to add a pre-assessment to an online course",
+    description:
+      "Ask a few questions per topic before learners start, then skip what they already know. Three ways to build a pre-assessment, and the real placement rules Graspful uses.",
+    summary:
+      "Three ways to build a pre-assessment, what to write so it works, and the exact scoring and stop rules of an adaptive placement test.",
+    publishedAt: "2026-12-15",
+    updatedAt: "2026-12-15",
+    keywords: [
+      "pre-assessment online course",
+      "how to add a pre-assessment",
+      "pre-assessment in elearning",
+      "placement test for online course",
+      "let learners skip what they know",
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
