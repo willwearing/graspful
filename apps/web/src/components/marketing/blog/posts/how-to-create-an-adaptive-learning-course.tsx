@@ -223,6 +223,13 @@ Failures:
         <A href="/docs/concepts/adaptive-diagnostics">adaptive diagnostics docs</A>{" "}
         explain the model.
       </P>
+      <P>
+        Building a pre-test for a course you already have? See{" "}
+        <A href="/blog/add-a-pre-assessment-to-an-online-course">
+          how to add a pre-assessment to an online course
+        </A>
+        .
+      </P>
 
       <H2 id="task-order">What each learner gets next</H2>
       <P>
