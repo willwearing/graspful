@@ -187,7 +187,11 @@ export function AddSpacedRepetitionToAnOnlineCourse() {
         <strong>1. Small concepts.</strong> The schedule runs per concept. A
         concept that covers a whole chapter gets one memory score for the whole
         chapter. Split it until each concept is one thing a learner can
-        remember or forget.
+        remember or forget.{" "}
+        <A href="/blog/how-to-create-a-microlearning-course">
+          How to create a microlearning course
+        </A>{" "}
+        has size rules and a real example.
       </P>
       <P>
         <strong>2. Prerequisites.</strong> List what each concept needs first.

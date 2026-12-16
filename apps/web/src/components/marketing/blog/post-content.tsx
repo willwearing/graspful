@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import { HowToCreateAMicrolearningCourse } from "./posts/how-to-create-a-microlearning-course";
 import { AddAPreAssessmentToAnOnlineCourse } from "./posts/add-a-pre-assessment-to-an-online-course";
 import { ClaudeCodeCourseGenerator } from "./posts/claude-code-course-generator";
 import { BestAiToolForCreatingCourseContent } from "./posts/best-ai-tool-for-creating-course-content";
@@ -32,4 +33,5 @@ export const BLOG_POST_CONTENT: Record<string, ComponentType> = {
   "claude-code-course-generator": ClaudeCodeCourseGenerator,
   "best-ai-tool-for-creating-course-content": BestAiToolForCreatingCourseContent,
   "add-a-pre-assessment-to-an-online-course": AddAPreAssessmentToAnOnlineCourse,
+  "how-to-create-a-microlearning-course": HowToCreateAMicrolearningCourse,
 };
