@@ -291,6 +291,24 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "let learners skip what they know",
     ],
   },
+  {
+    slug: "how-to-create-a-microlearning-course",
+    title: "How to Create a Microlearning Course (With a Real Example)",
+    heading: "How to create a microlearning course",
+    description:
+      "Split the subject into units of one idea, keep each to about 15 minutes, put questions in every unit and schedule reviews. Six steps, five size rules and a real 37-lesson course file.",
+    summary:
+      "Six steps, five size rules you can check with a command, and the real numbers from a 37-concept course file.",
+    publishedAt: "2026-12-15",
+    updatedAt: "2026-12-15",
+    keywords: [
+      "how to create a microlearning course",
+      "microlearning course",
+      "microlearning course example",
+      "microlearning lesson length",
+      "microlearning with AI",
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
