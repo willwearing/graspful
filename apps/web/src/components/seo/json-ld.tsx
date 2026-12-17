@@ -83,6 +83,8 @@ interface OrganizationJsonLdProps {
   url: string;
   description: string;
   logoUrl?: string;
+  /** Public profiles of the same organization (repo, package pages). */
+  sameAs?: string[];
 }
 
 export function OrganizationJsonLd({
@@ -90,6 +92,7 @@ export function OrganizationJsonLd({
   url,
   description,
   logoUrl,
+  sameAs,
 }: OrganizationJsonLdProps) {
   const jsonLd: Record<string, unknown> = {
     "@context": "https://schema.org",
@@ -100,6 +103,9 @@ export function OrganizationJsonLd({
   };
   if (logoUrl) {
     jsonLd.logo = logoUrl;
+  }
+  if (sameAs && sameAs.length > 0) {
+    jsonLd.sameAs = sameAs;
   }
 
   return (

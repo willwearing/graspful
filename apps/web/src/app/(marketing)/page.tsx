@@ -19,6 +19,10 @@ import {
   WebSiteJsonLd,
   FAQPageJsonLd,
 } from "@/components/seo/json-ld";
+import {
+  GRASPFUL_ENTITY_DESCRIPTION,
+  GRASPFUL_SAME_AS,
+} from "@/lib/seo/entity";
 
 export async function generateMetadata(): Promise<Metadata> {
   const brand = await resolvePageBrand();
@@ -113,8 +117,11 @@ export default async function LandingPage() {
       <OrganizationJsonLd
         name={brand.name}
         url={url}
-        description={brand.seo.description}
+        description={
+          isGraspful ? GRASPFUL_ENTITY_DESCRIPTION : brand.seo.description
+        }
         logoUrl={`${url}${brand.logoUrl}`}
+        sameAs={isGraspful ? GRASPFUL_SAME_AS : undefined}
       />
       <ScrollDepthTracker />
     </div>
