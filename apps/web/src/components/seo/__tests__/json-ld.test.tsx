@@ -65,6 +65,30 @@ describe("CourseJsonLd", () => {
 });
 
 describe("OrganizationJsonLd", () => {
+  it("should include sameAs only when provided", () => {
+    const { container } = render(
+      <OrganizationJsonLd
+        name="Graspful"
+        url="https://graspful.ai"
+        description="Graspful is an adaptive learning platform."
+        sameAs={["https://github.com/willwearing/graspful"]}
+      />,
+    );
+    const data = JSON.parse(
+      container.querySelector('script[type="application/ld+json"]')!
+        .textContent!,
+    );
+    expect(data.sameAs).toEqual(["https://github.com/willwearing/graspful"]);
+
+    const { container: plain } = render(
+      <OrganizationJsonLd name="X" url="https://x.test" description="d" />,
+    );
+    const plainData = JSON.parse(
+      plain.querySelector('script[type="application/ld+json"]')!.textContent!,
+    );
+    expect(plainData.sameAs).toBeUndefined();
+  });
+
   it("should render Organization schema", () => {
     const { container } = render(
       <OrganizationJsonLd
