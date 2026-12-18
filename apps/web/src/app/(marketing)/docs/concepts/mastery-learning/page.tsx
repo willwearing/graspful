@@ -323,6 +323,13 @@ student_concept_state:
       <Callout as="section" className="mt-16 p-8" title="Next steps">
         <div className="grid gap-3 sm:grid-cols-2">
           <Link
+            href="/blog/design-a-mastery-learning-course"
+            className="group flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <ArrowRight className="h-3.5 w-3.5 text-primary" />
+            <span>How to design a course for mastery learning</span>
+          </Link>
+          <Link
             href="/docs/concepts/knowledge-graph"
             className="group flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
