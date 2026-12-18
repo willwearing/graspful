@@ -309,6 +309,24 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "microlearning with AI",
     ],
   },
+  {
+    slug: "design-a-mastery-learning-course",
+    title: "Mastery Learning: How to Design an Online Course for It",
+    heading: "Mastery learning: how to design an online course for it",
+    description:
+      "Mastery learning moves a learner on only after they pass a check on the current unit. Design for it with small units in prerequisite order, questions with explanations, a pass rule and a plan for stuck learners.",
+    summary:
+      "Bloom's teach, check, correct, re-check loop mapped to a real course file, with the pass rules and the stuck-learner rules a runtime needs.",
+    publishedAt: "2026-12-17",
+    updatedAt: "2026-12-17",
+    keywords: [
+      "mastery learning",
+      "mastery learning online course",
+      "how to design a mastery learning course",
+      "mastery based learning course design",
+      "mastery learning model",
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
