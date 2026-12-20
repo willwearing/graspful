@@ -19,6 +19,7 @@ test.describe("Blog smoke tests", () => {
     const jsonLd = await page.locator('script[type="application/ld+json"]').allTextContents();
     expect(jsonLd.some((text) => text.includes('"@type":"Article"'))).toBe(true);
     await expect(page.locator('a[href="/docs/quickstart"]').first()).toBeVisible();
+    await expect(page.locator('article a[href="/sign-up"]').first()).toBeVisible();
   });
 
   test("/blog/ai-generated-course-quality-checklist loads with heading, Article JSON-LD and links", async ({ page }) => {
