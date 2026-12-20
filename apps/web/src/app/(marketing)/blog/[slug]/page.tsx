@@ -109,6 +109,16 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             Set up the MCP server
           </TrackedMarketingLink>
         </div>
+        <p className="mt-5 text-sm text-muted-foreground">
+          Ready to publish?{" "}
+          <TrackedMarketingLink
+            href="/sign-up"
+            location="blog_post_signup"
+            className="font-semibold text-foreground underline underline-offset-4 hover:text-primary"
+          >
+            Create a free account
+          </TrackedMarketingLink>
+        </p>
       </aside>
 
       <script
