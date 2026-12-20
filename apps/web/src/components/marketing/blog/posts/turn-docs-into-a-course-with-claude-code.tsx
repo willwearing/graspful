@@ -237,6 +237,10 @@ Stats: 37 concepts (37 authored, 0 stubs), 79 KPs, 240 problems`}</Code>
         <A href="/blog/turn-sops-into-onboarding-training">
           how to turn SOPs into onboarding training
         </A>
+        . Starting from recorded talks? See{" "}
+        <A href="/blog/turn-youtube-videos-into-a-course">
+          how to turn YouTube videos into a course
+        </A>
         .
       </P>
 

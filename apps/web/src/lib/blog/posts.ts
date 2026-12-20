@@ -327,6 +327,24 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "mastery learning model",
     ],
   },
+  {
+    slug: "turn-youtube-videos-into-a-course",
+    title: "How to Turn YouTube Videos Into an Online Course",
+    heading: "How to turn YouTube videos or a lecture into a course",
+    description:
+      "Get the transcript with timestamps, then have an AI agent put the ideas in prerequisite order, add a worked example and 3+ questions per lesson, and link each lesson to its minute of the video.",
+    summary:
+      "Transcript to course in five steps, with the two mistakes spoken order causes and real review output before and after.",
+    publishedAt: "2026-12-19",
+    updatedAt: "2026-12-19",
+    keywords: [
+      "turn youtube videos into a course",
+      "youtube to course",
+      "turn a lecture transcript into a course",
+      "create a course from youtube videos",
+      "video transcript to course",
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
