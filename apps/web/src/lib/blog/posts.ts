@@ -345,6 +345,24 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "video transcript to course",
     ],
   },
+  {
+    slug: "turn-a-powerpoint-into-an-online-course",
+    title: "How to Turn a PowerPoint Into an Online Course",
+    heading: "How to turn a PowerPoint deck into an online course",
+    description:
+      "Pull out the slide text and speaker notes, then have an AI agent rewrite them as lessons in prerequisite order, each with a worked example and 3+ questions.",
+    summary:
+      "Why a deck is not a course yet, a no-install script that pulls slides and speaker notes out of a .pptx, and real review output before and after.",
+    publishedAt: "2026-12-20",
+    updatedAt: "2026-12-20",
+    keywords: [
+      "convert powerpoint to online course",
+      "powerpoint to elearning",
+      "turn a powerpoint into a course",
+      "convert ppt to elearning",
+      "slide deck to course",
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

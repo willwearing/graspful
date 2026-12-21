@@ -77,6 +77,9 @@ describe("sitemap", () => {
     expect(
       urls.some((url) => url.endsWith("/blog/turn-youtube-videos-into-a-course")),
     ).toBe(true);
+    expect(
+      urls.some((url) => url.endsWith("/blog/turn-a-powerpoint-into-an-online-course")),
+    ).toBe(true);
     expect(urls.some((url) => url.includes("/sign-up"))).toBe(false);
     expect(urls.some((url) => url.includes("/sign-in"))).toBe(false);
   });
