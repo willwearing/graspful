@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import { TurnAPowerpointIntoAnOnlineCourse } from "./posts/turn-a-powerpoint-into-an-online-course";
 import { TurnYoutubeVideosIntoACourse } from "./posts/turn-youtube-videos-into-a-course";
 import { DesignAMasteryLearningCourse } from "./posts/design-a-mastery-learning-course";
 import { HowToCreateAMicrolearningCourse } from "./posts/how-to-create-a-microlearning-course";
@@ -38,4 +39,5 @@ export const BLOG_POST_CONTENT: Record<string, ComponentType> = {
   "how-to-create-a-microlearning-course": HowToCreateAMicrolearningCourse,
   "design-a-mastery-learning-course": DesignAMasteryLearningCourse,
   "turn-youtube-videos-into-a-course": TurnYoutubeVideosIntoACourse,
+  "turn-a-powerpoint-into-an-online-course": TurnAPowerpointIntoAnOnlineCourse,
 };

@@ -273,7 +273,11 @@ bunx @graspful/cli import course.yaml --org your-org --publish`}</Code>
         <A href="/blog/turn-docs-into-a-course-with-claude-code">
           docs-to-course walkthrough
         </A>{" "}
-        shows a longer build. For a playlist, treat each video as a source for
+        shows a longer build, and the{" "}
+        <A href="/blog/turn-a-powerpoint-into-an-online-course">
+          PowerPoint-to-course post
+        </A>{" "}
+        covers slide decks and speaker notes. For a playlist, treat each video as a source for
         one section and let the agent connect concepts across videos. The{" "}
         <A href="/docs/quickstart">quickstart</A> has the full setup.
       </P>
