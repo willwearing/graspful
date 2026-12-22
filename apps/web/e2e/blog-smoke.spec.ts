@@ -22,6 +22,21 @@ test.describe("Blog smoke tests", () => {
     await expect(page.locator('article a[href="/sign-up"]').first()).toBeVisible();
   });
 
+  test("a post links to its related guides", async ({ page }) => {
+    await page.goto(POST_PATH);
+    const related = page.getByRole("navigation", { name: "Related guides" });
+    await expect(related.getByRole("link")).toHaveCount(3);
+    await expect(related.locator('a[href="/blog/claude-code-course-generator"]')).toBeVisible();
+  });
+
+  test("/docs lists the blog guides", async ({ page }) => {
+    await page.goto("/docs");
+    await expect(page.getByRole("heading", { name: "Guides", exact: true })).toBeVisible();
+    for (const slug of ["design-a-mastery-learning-course", "turn-a-powerpoint-into-an-online-course"]) {
+      await expect(page.locator(`main a[href="/blog/${slug}"]`)).toBeVisible();
+    }
+  });
+
   test("/blog/ai-generated-course-quality-checklist loads with heading, Article JSON-LD and links", async ({ page }) => {
     const path = "/blog/ai-generated-course-quality-checklist";
     const res = await page.goto(path);
