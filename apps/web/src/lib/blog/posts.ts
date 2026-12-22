@@ -18,6 +18,12 @@ export interface BlogPost {
   publishedAt: string;
   updatedAt: string;
   keywords: string[];
+  /**
+   * Slugs of three posts to read next, shown at the end of the post. Google
+   * finds new posts through these links, so add each new post to at least one
+   * older post's list.
+   */
+  related: readonly string[];
 }
 
 export const BLOG_POSTS: readonly BlogPost[] = [
@@ -38,6 +44,11 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "docs to course",
       "onboarding docs to training course",
     ],
+    related: [
+      "claude-code-course-generator",
+      "turn-youtube-videos-into-a-course",
+      "turn-a-powerpoint-into-an-online-course",
+    ],
   },
   {
     slug: "ai-generated-course-quality-checklist",
@@ -55,6 +66,11 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "review ai generated course before publishing",
       "ai course quality",
       "ai generated training content review",
+    ],
+    related: [
+      "best-ai-tool-for-creating-course-content",
+      "turn-a-powerpoint-into-an-online-course",
+      "claude-code-course-generator",
     ],
   },
   {
@@ -74,6 +90,11 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "mastery learning online course",
       "how to make an online course people remember",
     ],
+    related: [
+      "design-a-mastery-learning-course",
+      "add-a-pre-assessment-to-an-online-course",
+      "turn-sops-into-onboarding-training",
+    ],
   },
   {
     slug: "turn-sops-into-onboarding-training",
@@ -91,6 +112,11 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "onboarding training from sops",
       "sop for training",
       "employee onboarding training with ai",
+    ],
+    related: [
+      "free-training-platform-for-a-small-team",
+      "turn-a-powerpoint-into-an-online-course",
+      "how-to-create-a-microlearning-course",
     ],
   },
   {
@@ -110,6 +136,11 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "elearning version control",
       "course authoring ci cd",
     ],
+    related: [
+      "claude-code-course-generator",
+      "mcp-servers-for-course-creation",
+      "update-a-course-without-losing-learner-progress",
+    ],
   },
   {
     slug: "mcp-servers-for-course-creation",
@@ -127,6 +158,11 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "claude code course mcp",
       "ai agent course builder",
       "scorm mcp server",
+    ],
+    related: [
+      "claude-code-course-generator",
+      "git-based-course-authoring",
+      "best-ai-tool-for-creating-course-content",
     ],
   },
   {
@@ -146,6 +182,11 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "build an adaptive course",
       "adaptive learning path",
     ],
+    related: [
+      "add-a-pre-assessment-to-an-online-course",
+      "design-a-mastery-learning-course",
+      "how-to-create-an-exam-prep-course",
+    ],
   },
   {
     slug: "how-to-create-an-exam-prep-course",
@@ -163,6 +204,11 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "create a test prep course",
       "licensing exam prep course",
       "certification exam prep course",
+    ],
+    related: [
+      "add-a-pre-assessment-to-an-online-course",
+      "design-a-mastery-learning-course",
+      "add-spaced-repetition-to-an-online-course",
     ],
   },
   {
@@ -182,6 +228,11 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "ai course creator chatgpt",
       "use chatgpt to make an online course",
     ],
+    related: [
+      "turn-youtube-videos-into-a-course",
+      "turn-a-powerpoint-into-an-online-course",
+      "claude-code-course-generator",
+    ],
   },
   {
     slug: "can-notebooklm-create-a-course",
@@ -199,6 +250,11 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "notebooklm create a course",
       "turn notebooklm into a course",
       "notebooklm flashcards to course",
+    ],
+    related: [
+      "turn-youtube-videos-into-a-course",
+      "turn-a-powerpoint-into-an-online-course",
+      "can-chatgpt-create-a-course",
     ],
   },
   {
@@ -218,6 +274,11 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "course versioning learner progress",
       "republish course keep progress",
     ],
+    related: [
+      "git-based-course-authoring",
+      "turn-sops-into-onboarding-training",
+      "ai-generated-course-quality-checklist",
+    ],
   },
   {
     slug: "free-training-platform-for-a-small-team",
@@ -235,6 +296,11 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "contractor training platform",
       "free employee training software",
       "build a training academy with ai",
+    ],
+    related: [
+      "turn-sops-into-onboarding-training",
+      "best-ai-tool-for-creating-course-content",
+      "how-to-create-a-microlearning-course",
     ],
   },
   {
@@ -254,6 +320,11 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "claude skill course creation",
       "mcp server course generator",
     ],
+    related: [
+      "mcp-servers-for-course-creation",
+      "turn-docs-into-a-course-with-claude-code",
+      "git-based-course-authoring",
+    ],
   },
   {
     slug: "best-ai-tool-for-creating-course-content",
@@ -271,6 +342,11 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "ai course creator comparison",
       "which ai tool is best for course creation",
       "ai tools for training content creation",
+    ],
+    related: [
+      "can-chatgpt-create-a-course",
+      "free-training-platform-for-a-small-team",
+      "claude-code-course-generator",
     ],
   },
   {
@@ -290,6 +366,11 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "placement test for online course",
       "let learners skip what they know",
     ],
+    related: [
+      "how-to-create-an-adaptive-learning-course",
+      "design-a-mastery-learning-course",
+      "how-to-create-an-exam-prep-course",
+    ],
   },
   {
     slug: "how-to-create-a-microlearning-course",
@@ -307,6 +388,11 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "microlearning course example",
       "microlearning lesson length",
       "microlearning with AI",
+    ],
+    related: [
+      "design-a-mastery-learning-course",
+      "add-a-pre-assessment-to-an-online-course",
+      "turn-sops-into-onboarding-training",
     ],
   },
   {
@@ -326,6 +412,11 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "mastery based learning course design",
       "mastery learning model",
     ],
+    related: [
+      "how-to-create-an-adaptive-learning-course",
+      "add-spaced-repetition-to-an-online-course",
+      "add-a-pre-assessment-to-an-online-course",
+    ],
   },
   {
     slug: "turn-youtube-videos-into-a-course",
@@ -343,6 +434,11 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "turn a lecture transcript into a course",
       "create a course from youtube videos",
       "video transcript to course",
+    ],
+    related: [
+      "turn-a-powerpoint-into-an-online-course",
+      "can-notebooklm-create-a-course",
+      "turn-docs-into-a-course-with-claude-code",
     ],
   },
   {
@@ -362,11 +458,20 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "convert ppt to elearning",
       "slide deck to course",
     ],
+    related: [
+      "turn-youtube-videos-into-a-course",
+      "turn-sops-into-onboarding-training",
+      "turn-docs-into-a-course-with-claude-code",
+    ],
   },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
   return BLOG_POSTS.find((post) => post.slug === slug);
+}
+
+export function getRelatedPosts(post: BlogPost): BlogPost[] {
+  return post.related.flatMap((slug) => getBlogPost(slug) ?? []);
 }
 
 /** Newest first. */

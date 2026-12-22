@@ -1,5 +1,6 @@
 import { DocsSearch } from "@/components/docs/docs-search";
 import { DocPage } from "@/components/docs/doc-page";
+import { listBlogPosts } from "@/lib/blog/posts";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -278,6 +279,25 @@ export default function DocsIndexPage() {
           </div>
         </div>
       ))}
+
+      <div className="mt-12">
+        <h2 className="text-lg font-semibold text-foreground mb-2">Guides</h2>
+        <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+          Worked examples from the blog, with real commands and real review output.
+        </p>
+        <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
+          {listBlogPosts().map((post) => (
+            <li key={post.slug}>
+              <Link
+                href={`/blog/${post.slug}`}
+                className="text-sm font-medium text-primary hover:underline"
+              >
+                {post.heading}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
 
       <div className="mt-16 rounded-xl border border-border/50 bg-[#0A1628] p-8">
         <h2 className="text-xl font-bold text-white mb-3">

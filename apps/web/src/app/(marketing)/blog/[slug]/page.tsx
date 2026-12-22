@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { BLOG_POST_CONTENT } from "@/components/marketing/blog/post-content";
 import { TrackedMarketingLink } from "@/components/marketing/tracked-marketing-link";
-import { BLOG_POSTS, formatBlogDate, getBlogPost } from "@/lib/blog/posts";
+import { BLOG_POSTS, formatBlogDate, getBlogPost, getRelatedPosts } from "@/lib/blog/posts";
 import { safeJsonLd } from "@/lib/sanitize-json-ld";
 
 const SITE_URL = "https://graspful.ai";
@@ -120,6 +120,25 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </TrackedMarketingLink>
         </p>
       </aside>
+
+      <nav aria-labelledby="related-guides" className="mt-16">
+        <h2 id="related-guides" className="text-2xl font-bold tracking-[-0.03em]">
+          Related guides
+        </h2>
+        <ul className="mt-6 divide-y divide-border/60 border-y border-border/60">
+          {getRelatedPosts(post).map((related) => (
+            <li key={related.slug} className="py-5">
+              <Link
+                href={`/blog/${related.slug}`}
+                className="font-semibold text-foreground hover:text-primary"
+              >
+                {related.heading}
+              </Link>
+              <p className="mt-1 text-sm leading-6 text-muted-foreground">{related.summary}</p>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <script
         type="application/ld+json"
