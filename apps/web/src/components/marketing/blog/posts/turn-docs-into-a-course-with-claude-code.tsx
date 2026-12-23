@@ -306,6 +306,10 @@ Stats: 37 concepts (37 authored, 0 stubs), 79 KPs, 240 problems`}</Code>
         <A href="/blog/claude-code-course-generator">
           Claude Code course generator: a skill, an MCP server, or both
         </A>
+        . If your source is a book, see{" "}
+        <A href="/blog/turn-a-textbook-into-a-course-with-claude">
+          how to turn a textbook into a course with Claude
+        </A>
         .
       </P>
     </>

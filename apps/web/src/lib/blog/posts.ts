@@ -46,7 +46,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     ],
     related: [
       "claude-code-course-generator",
-      "turn-youtube-videos-into-a-course",
+      "turn-a-textbook-into-a-course-with-claude",
       "turn-a-powerpoint-into-an-online-course",
     ],
   },
@@ -460,8 +460,31 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     ],
     related: [
       "turn-youtube-videos-into-a-course",
-      "turn-sops-into-onboarding-training",
+      "turn-a-textbook-into-a-course-with-claude",
       "turn-docs-into-a-course-with-claude-code",
+    ],
+  },
+  {
+    slug: "turn-a-textbook-into-a-course-with-claude",
+    title: "How to Turn a Textbook Into a Course With Claude",
+    heading: "How to turn a textbook into a course with Claude",
+    description:
+      "Give Claude one chapter at a time. List the ideas and the terms it never explains, put them in prerequisite order, then write a lesson, an example and 3+ questions for each.",
+    summary:
+      "One real chapter from a public domain textbook, the prerequisite cycles its cross-references cause, and the reworked course at 10/10.",
+    publishedAt: "2026-12-22",
+    updatedAt: "2026-12-22",
+    keywords: [
+      "turn a textbook into a course",
+      "turn a book into an online course",
+      "textbook to course with claude",
+      "can you upload a textbook to claude",
+      "pdf textbook to course",
+    ],
+    related: [
+      "turn-docs-into-a-course-with-claude-code",
+      "how-to-create-an-exam-prep-course",
+      "turn-a-powerpoint-into-an-online-course",
     ],
   },
 ];
