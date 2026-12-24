@@ -160,8 +160,11 @@ export function buildSitemapEntries(
       changeFrequency: "weekly",
       priority: 0.7,
     },
+    // Posts carry a real content date, so they report it. Other pages have no
+    // tracked change date and leave lastModified out.
     ...BLOG_POSTS.map((post) => ({
       url: `${baseUrl}/blog/${post.slug}`,
+      lastModified: post.updatedAt,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),

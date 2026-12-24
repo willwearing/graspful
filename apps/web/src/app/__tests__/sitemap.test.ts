@@ -6,6 +6,7 @@ import {
   buildSitemapEntries,
   privatePageRobots,
 } from "@/lib/seo/surface-indexing";
+import { BLOG_POSTS } from "@/lib/blog/posts";
 
 describe("sitemap", () => {
   it("includes marketing pages for the platform host", async () => {
@@ -105,13 +106,28 @@ describe("sitemap", () => {
     expect(buildSitemapEntries("https://app.graspful.ai", "app")).toEqual([]);
   });
 
-  it("omits lastModified rather than reporting request time as a change date", () => {
+  it("omits lastModified on pages with no tracked change date", () => {
     for (const surface of ["platform", "academy"] as const) {
-      const entries = buildSitemapEntries("https://graspful.ai", surface);
+      const entries = buildSitemapEntries("https://graspful.ai", surface).filter(
+        (entry) => !entry.url.includes("/blog/"),
+      );
       expect(entries.length).toBeGreaterThan(0);
       for (const entry of entries) {
         expect(entry.lastModified).toBeUndefined();
       }
+    }
+  });
+
+  it("reports each post's updatedAt as lastModified", () => {
+    const entries = buildSitemapEntries("https://graspful.ai", "platform");
+    expect(BLOG_POSTS.length).toBeGreaterThan(0);
+    for (const post of BLOG_POSTS) {
+      const entry = entries.find(
+        (candidate) => candidate.url === `https://graspful.ai/blog/${post.slug}`,
+      );
+      expect(entry?.lastModified).toBe(post.updatedAt);
+      expect(post.updatedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(post.updatedAt >= post.publishedAt).toBe(true);
     }
   });
 });
