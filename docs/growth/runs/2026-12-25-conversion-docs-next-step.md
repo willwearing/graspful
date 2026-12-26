@@ -4,8 +4,8 @@ Friday run for the week ending Dec 25, 2026 (ran Dec 26).
 
 ## Evidence (PostHog project 345138)
 
-- The Dec 24 sign-up landed on /docs/concepts/knowledge-graph and read four other docs pages. None of the docs pages on that path had a tracked link to sign-up except /docs/how-it-works. The visitor went to the home page, then /pricing, and clicked "Create free account" there.
-- The Dec 11 creator read /docs/course-creation-guide six times. Its "Next steps" had no quickstart link and no sign-up link.
+- The Dec 24 sign-up landed on /docs/concepts/knowledge-graph and read five other docs pages. None of the docs pages on that path had a tracked link to sign-up except /docs/how-it-works. The visitor went to the home page, then /pricing, and clicked "Create free account" there.
+- The Dec 11 creator read /docs/course-creation-guide six times after signing up. Its "Next steps" had no quickstart link, which is the step a new creator needs next, and no sign-up link.
 - 28 days before the change, on the 16 pages that change: 11 visitors, 32 pageviews, 0 CTA clickers.
 
 ## Change
