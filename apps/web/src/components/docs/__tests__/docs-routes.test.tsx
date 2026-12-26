@@ -103,4 +103,17 @@ describe("Documentation routes", () => {
       if (href.startsWith("/docs")) expect(routes.has(href.split("#")[0])).toBe(true);
     }
   });
+
+  it.each(routeCases.map(([route]) => route).filter((route) => route !== "/docs/quickstart"))(
+    "gives %s a quickstart link and one free account link",
+    (route) => {
+      const Page = routes.get(route)!.default;
+      const { container } = render(<Page />);
+
+      expect(container.querySelector('a[href="/docs/quickstart"]')).toBeInTheDocument();
+      const signUpLinks = [...container.querySelectorAll('a[href="/sign-up"]')]
+        .filter((link) => link.textContent?.includes("Create free account"));
+      expect(signUpLinks).toHaveLength(1);
+    },
+  );
 });

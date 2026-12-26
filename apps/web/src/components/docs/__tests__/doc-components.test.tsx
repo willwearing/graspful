@@ -67,6 +67,16 @@ describe("Documentation components", () => {
     );
     expect(screen.getByRole("heading", { level: 1 })).toHaveClass("tracking-tight");
     expect(screen.getByRole("heading", { level: 1 })).not.toHaveClass("tracking-[-0.04em]");
-    expect(screen.getByRole("heading", { level: 2 })).toHaveClass("text-lg");
+    expect(screen.getByRole("heading", { level: 2, name: "Start authoring" })).toHaveClass("text-lg");
+  });
+
+  it("ends with the build step unless the page covers it", () => {
+    const { rerender } = render(<DocPage title="Glossary" description="Terms.">Terms</DocPage>);
+    const section = screen.getByRole("heading", { name: "Build your own course" }).parentElement!;
+    expect(within(section).getAllByRole("link").map((link) => link.getAttribute("href")))
+      .toEqual(["/docs/quickstart", "/sign-up"]);
+
+    rerender(<DocPage title="Quickstart" description="Steps." hasOwnNextStep>Steps</DocPage>);
+    expect(screen.queryByRole("heading", { name: "Build your own course" })).not.toBeInTheDocument();
   });
 });

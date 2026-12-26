@@ -71,6 +71,7 @@ function FieldTable({
 export default function CourseSchemaPage() {
   return (
     <DocPage
+      hasOwnNextStep
       title="Course Schema"
       description={<>
         Courses are defined as YAML files with three top-level keys:{" "}
