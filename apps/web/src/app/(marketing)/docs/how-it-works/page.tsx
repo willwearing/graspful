@@ -25,6 +25,7 @@ export const metadata: Metadata = {
 export default function HowItWorksPage() {
   return (
     <DocPage
+      hasOwnNextStep
       title="How Graspful Works"
       description="Graspful is an adaptive learning engine. You define content as YAML. The engine handles diagnostics, mastery tracking, spaced repetition, task selection, and gamification. This page is the one-page overview of the entire system."
     >

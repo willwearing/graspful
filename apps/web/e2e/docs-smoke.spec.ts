@@ -158,6 +158,16 @@ test.describe("Docs Pages Smoke Tests", () => {
     await expect(page.locator('main a[href="/sign-up"]', { hasText: "Create free account" })).toBeVisible();
   });
 
+  for (const path of ["/docs/course-creation-guide", "/docs/concepts/knowledge-graph"]) {
+    test(`${path} ends with a quickstart and sign-up step`, async ({ page }) => {
+      await page.goto(path);
+      const step = page.locator("section", { has: page.getByRole("heading", { name: "Build your own course" }) });
+      await expect(step.locator('a[href="/docs/quickstart"]')).toBeVisible();
+      await step.locator('a[href="/sign-up"]').click();
+      await expect(page).toHaveURL(/\/sign-up$/);
+    });
+  }
+
   for (const path of ["/docs/mcp", "/docs/quickstart", "/docs/course-creation-guide"]) {
     test(`${path} links to the docs-to-course walkthrough`, async ({ page }) => {
       await page.goto(path);

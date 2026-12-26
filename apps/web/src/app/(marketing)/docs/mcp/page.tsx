@@ -94,6 +94,7 @@ function ToolCard({
 export default function MCPPage() {
   return (
     <DocPage
+      hasOwnNextStep
       title="MCP Server"
       description={<>
         The <InlineCode>@graspful/mcp</InlineCode> package is a Model Context

@@ -17,6 +17,7 @@ export const metadata: Metadata = {
 export default function QuickstartPage() {
   return (
     <DocPage
+      hasOwnNextStep
       title="Quickstart"
       description="Author and review a course on your computer. When the content is ready, sign in, import a draft, and publish it. Authoring time depends on the source material and the size of the course."
     >
