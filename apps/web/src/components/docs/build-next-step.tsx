@@ -13,7 +13,7 @@ export function BuildNextStep() {
     <Callout as="section" className="mt-8 p-8" title="Build your own course">
       <p className="mt-2 text-sm text-muted-foreground">
         Scaffold, validate and review a course on your machine with no
-        account. You need an account to import and publish it.
+        account. You need a free account to import and publish it.
       </p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         {steps.map(({ href, label }) => (
