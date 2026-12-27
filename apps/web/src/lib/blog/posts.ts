@@ -115,7 +115,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     ],
     related: [
       "free-training-platform-for-a-small-team",
-      "turn-a-powerpoint-into-an-online-course",
+      "why-employees-forget-training",
       "how-to-create-a-microlearning-course",
     ],
   },
@@ -485,6 +485,29 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "turn-docs-into-a-course-with-claude-code",
       "how-to-create-an-exam-prep-course",
       "turn-a-powerpoint-into-an-online-course",
+    ],
+  },
+  {
+    slug: "why-employees-forget-training",
+    title: "Why Employees Forget Training, and How to Fix It",
+    heading: "Why employees forget training, and how to fix it",
+    description:
+      "They hear it once and never have to recall it. Ask questions on the day, then again after 2, 7 and 30 days. We also looked for the study behind the 70% figure.",
+    summary:
+      "Where the 70% figure comes from, four reasons people forget, and a 30-day plan to measure and fix it.",
+    publishedAt: "2026-12-27",
+    updatedAt: "2026-12-27",
+    keywords: [
+      "why do employees forget training",
+      "employees forget 70% of training",
+      "forgetting curve training",
+      "training retention",
+      "how to get employees to remember training",
+    ],
+    related: [
+      "add-spaced-repetition-to-an-online-course",
+      "turn-sops-into-onboarding-training",
+      "how-to-create-a-microlearning-course",
     ],
   },
 ];

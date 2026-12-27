@@ -84,6 +84,7 @@ describe("sitemap", () => {
     expect(
       urls.some((url) => url.endsWith("/blog/turn-a-textbook-into-a-course-with-claude")),
     ).toBe(true);
+    expect(urls.some((url) => url.endsWith("/blog/why-employees-forget-training"))).toBe(true);
     expect(urls.some((url) => url.includes("/sign-up"))).toBe(false);
     expect(urls.some((url) => url.includes("/sign-in"))).toBe(false);
   });
