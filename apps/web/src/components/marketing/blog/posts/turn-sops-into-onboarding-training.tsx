@@ -91,7 +91,11 @@ export function TurnSopsIntoOnboardingTraining() {
         deck. That fixes the first problem (nobody reads a 12-page SOP) and
         leaves the second one. A new hire watches the video on day two, does
         the task for the first time on day nine, and has forgotten the one step
-        that matters. Nobody finds out until a customer does.
+        that matters. Nobody finds out until a customer does. See{" "}
+        <A href="/blog/why-employees-forget-training">
+          why employees forget training
+        </A>{" "}
+        for the research and a 30-day check.
       </P>
       <P>
         Training that sticks needs three things a document or a video
