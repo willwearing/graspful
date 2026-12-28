@@ -47,7 +47,7 @@ function Table({ head, rows }: { head: string[]; rows: string[][] }) {
 
 /**
  * Competitor facts come only from each product's own public page, read on
- * 2026-12-01. Sources are linked in the "Sources" section of the post.
+ * 2026-12-28. Sources are linked in the "Sources" section of the post.
  */
 const options: string[][] = [
   [
@@ -67,9 +67,23 @@ const options: string[][] = [
   [
     "Mini Course Generator",
     "Mini courses with lessons, quizzes and interactive blocks",
-    "Remote MCP: create, edit, translate, read quiz and completion data",
-    "Quizzes after each lesson; adaptive quizzes",
-    "Its own course platform",
+    "Remote server: create courses, manage learners, deliver and report",
+    "A quiz after each lesson; adaptive quizzes",
+    "Its own course platform. SCORM export is available.",
+  ],
+  [
+    "Claro",
+    "Narrated, interactive slide courses from your documents",
+    "Remote server: draft an outline for approval, build, edit slides, add quizzes, undo, share",
+    "Quizzes",
+    "Your Claro account or a share link. Exports SCORM or xAPI.",
+  ],
+  [
+    "Docsie",
+    "Lessons and a quiz from one video, PDF or Word file",
+    "Remote server that runs its Video to Course and PDF to Course apps",
+    "A quiz",
+    "Docsie Learn (needs the Hobby plan or higher). SCORM export needs an extra permission.",
   ],
   [
     "Tutor-MCP",
@@ -78,19 +92,58 @@ const options: string[][] = [
     "Diagnosis, mastery estimate, spaced repetition",
     "Self-hosted. No cloud. Open source (MIT).",
   ],
+];
+
+/** LMS servers: they manage a platform you already use. Same sourcing rule. */
+const lmsRows: string[][] = [
   [
-    "Course Creator (Claude Code skill)",
-    "Curriculum, scripts, lessons and sales copy as text",
-    "An agent skill, not an MCP server",
-    "Exercises and assessments as text",
-    "Not stated. Platform-agnostic.",
+    "LearnDash",
+    "The vendor",
+    "Create courses from files, enroll users, change settings on your WordPress site",
+  ],
+  [
+    "Docebo",
+    "The vendor",
+    "Find training, track progress, manage enrollments and read analytics; the admin picks which tools are on",
+  ],
+  [
+    "Thrive",
+    "The vendor",
+    "Search, create and publish learning, and run bulk admin with each user's own permissions",
+  ],
+  [
+    "EducateMe",
+    "The vendor",
+    "Build courses and quizzes as drafts, enroll learners, read scores",
+  ],
+  [
+    "LearnWorlds",
+    "An independent developer",
+    "Read and manage users, courses, enrollments and reports",
+  ],
+  [
+    "Canvas",
+    "An independent open-source project",
+    "Tools for students and teachers. Live setup is paused, see below.",
   ],
 ];
 
 const fitRows: string[][] = [
   [
-    "Your company already has an LMS and needs SCORM or cmi5",
+    "Your LMS needs a SCORM or cmi5 package, and you want the source files in your own project",
     "CourseCode Framework",
+  ],
+  [
+    "You want narrated slides from a document, with SCORM export and no local files",
+    "Claro",
+  ],
+  [
+    "Your source is a screen recording or a training video",
+    "Docsie",
+  ],
+  [
+    "Your courses already live in an LMS and you want to manage them from chat",
+    "That LMS's own MCP server (see the next table)",
   ],
   [
     "You want short courses with interactive blocks and a chat-first setup",
@@ -114,11 +167,14 @@ export function McpServersForCourseCreation() {
   return (
     <>
       <P>
-        An MCP server for course creation gives an AI agent like Claude Code,
-        Cursor or ChatGPT tools to build a course: create the structure, write
-        lessons and questions, check the result and publish it. The servers
-        that exist today differ most in what they produce: a SCORM package for
-        your LMS, a hosted mini course, a personal tutor, or an adaptive course.
+        Six MCP servers can build a course from Claude Code, Cursor or ChatGPT
+        today: Graspful, CourseCode Framework, Mini Course Generator, Claro,
+        Docsie and Tutor-MCP. Pick by what you need at the end: a SCORM package
+        (CourseCode or Claro), a hosted mini course (Mini Course Generator), a
+        course from a video (Docsie), a self-hosted tutor (Tutor-MCP), or an
+        adaptive course that tracks mastery (Graspful).
+      </P>
+      <P>
         Graspful is an adaptive learning platform where an AI agent writes the
         course as one YAML file, the CLI checks it, and Graspful hosts it with
         mastery tracking and spaced review.
@@ -126,8 +182,7 @@ export function McpServersForCourseCreation() {
       <P>
         We build Graspful, so read this with that in mind. Every fact about the
         other products below comes from their own public pages, linked at the
-        end. If a page didn&apos;t say something, the table says &quot;not
-        stated&quot;.
+        end. We read the pages. We didn&apos;t run the other products.
       </P>
 
       <H2 id="what-it-does">What an MCP server adds to course building</H2>
@@ -159,18 +214,43 @@ export function McpServersForCourseCreation() {
         rows={options}
       />
       <P>
-        Two notes on the table. CourseCode and Graspful both run locally from
-        npm, so the agent works on files you can keep in Git. Mini Course
-        Generator is a remote server you add as a connector in Claude, ChatGPT
-        or Manus. Tutor-MCP calls itself alpha software on its home page.
+        CourseCode and Graspful both run locally from npm, so the agent works on
+        files you can keep in Git. Mini Course Generator, Claro and Docsie are
+        remote servers: you paste one URL into your AI client and sign in.
+        Tutor-MCP runs on your own computer or server.
       </P>
 
       <H2 id="which-one">Which one fits your job</H2>
       <Table head={["If this is your situation", "Start with"]} rows={fitRows} />
       <P>
-        The biggest split is SCORM. If the course has to run inside Workday,
-        Docebo, Moodle or another LMS, you need a tool that exports a package.
-        Graspful doesn&apos;t, so it is the wrong choice for that job.
+        The biggest split is SCORM. If the course has to run inside another LMS,
+        you need a tool that exports a package. Graspful doesn&apos;t, so it is
+        the wrong choice for that job. If you only need an outline and copy to
+        paste somewhere else, a skill may be enough:{" "}
+        <A href="/blog/claude-code-course-generator">
+          Claude Code skill or MCP server
+        </A>{" "}
+        compares the two.
+      </P>
+
+      <H2 id="lms-mcp-servers">LMS MCP servers: manage the platform you have</H2>
+      <P>
+        An LMS MCP server connects an AI assistant to a learning platform you
+        already use. Most of its tools handle enrollments, reports and course
+        settings, and some also create course content. If you searched for an
+        &quot;LMS MCP server&quot;, start here:
+      </P>
+      <Table head={["LMS", "Who makes the server", "What the agent can do"]} rows={lmsRows} />
+      <P>
+        Check permission before you connect one. Instructure&apos;s{" "}
+        <Ext href="https://www.instructure.com/policies/canvas-api-policy">
+          Canvas API policy
+        </Ext>{" "}
+        prohibits access through MCP servers it hasn&apos;t approved, and the
+        open-source Canvas project has paused its live setup instructions
+        and points readers to that policy. Ask your Canvas admin first. For any LMS, use an account
+        with only the permissions the agent needs, and back up before you let it
+        edit live courses.
       </P>
 
       <H2 id="graspful-tools">The Graspful MCP tools, in order</H2>
@@ -262,7 +342,7 @@ codex mcp add graspful --env GRASPFUL_API_KEY=gsk_your_key_here -- bunx @graspfu
       </P>
 
       <H2 id="sources">Sources</H2>
-      <P>Product facts in this post come from these pages, read on December 1, 2026:</P>
+      <P>Product facts in this post come from these pages, read on December 28, 2026:</P>
       <ul className="mt-4 list-disc space-y-2 pl-6 leading-7 text-foreground/85">
         <li>
           <Ext href="https://coursecodeframework.com/">CourseCode Framework home page</Ext>{" "}
@@ -276,9 +356,28 @@ codex mcp add graspful --env GRASPFUL_API_KEY=gsk_your_key_here -- bunx @graspfu
           <Ext href="https://tutor-mcp.dev/">Tutor-MCP home page</Ext>
         </li>
         <li>
-          <Ext href="https://mcpmarket.com/tools/skills/course-creator">
-            Course Creator skill on MCP Market
-          </Ext>
+          <Ext href="https://www.tryclaro.ai/mcp">Claro MCP page</Ext>
+        </li>
+        <li>
+          <Ext href="https://www.docsie.io/mcp/courses/">Docsie course creation MCP page</Ext>
+        </li>
+        <li>
+          <Ext href="https://learndash.com/support/kb/non-knowledgebase/getting-started-with-learndash-mcp-server/mcp-setup/">LearnDash MCP setup guide</Ext>
+        </li>
+        <li>
+          <Ext href="https://www.docebo.com/products/mcp/">Docebo MCP Server page</Ext>
+        </li>
+        <li>
+          <Ext href="https://www.thrivelearning.com/lms/features/mcp">Thrive LMS MCP server page</Ext>
+        </li>
+        <li>
+          <Ext href="https://www.educate-me.co/lms-mcp-server">EducateMe LMS MCP server page</Ext>
+        </li>
+        <li>
+          <Ext href="https://glama.ai/mcp/servers/ohneben/Learnworlds-MCP">LearnWorlds MCP listing on Glama</Ext>
+        </li>
+        <li>
+          <Ext href="https://github.com/vishalsachdev/canvas-mcp">Canvas MCP project README</Ext>
         </li>
         <li>
           <Ext href="https://github.com/willwearing/graspful">Graspful source code</Ext>{" "}

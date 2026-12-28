@@ -144,20 +144,21 @@ export const BLOG_POSTS: readonly BlogPost[] = [
   },
   {
     slug: "mcp-servers-for-course-creation",
-    title: "MCP Servers for Course Creation: 5 Options Compared",
-    heading: "MCP servers for course creation: what each one builds",
+    title: "MCP Servers for Course Creation: 6 Compared",
+    heading: "MCP servers for course creation: six tools compared",
     description:
-      "Course creation MCP servers let Claude Code, Cursor or ChatGPT build a course. They differ in output: SCORM packages, hosted mini courses, a self-hosted tutor, or adaptive courses with spaced review.",
+      "Six MCP servers build courses from Claude Code, Cursor or ChatGPT: Graspful, CourseCode, Mini Course Generator, Claro, Docsie and Tutor-MCP. Compare output, SCORM export and hosting.",
     summary:
-      "Five tools compared from their own pages, which one fits which job, and the Graspful MCP tools in the order an agent uses them.",
+      "Six course-building MCP servers compared from their own pages, which one fits which job, and what LMS MCP servers do.",
     publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02",
+    updatedAt: "2026-12-28",
     keywords: [
       "course creation mcp server",
       "mcp server for building courses",
       "claude code course mcp",
       "ai agent course builder",
       "scorm mcp server",
+      "lms mcp server",
     ],
     related: [
       "claude-code-course-generator",

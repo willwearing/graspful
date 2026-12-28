@@ -131,6 +131,7 @@ test.describe("Blog smoke tests", () => {
     );
     const jsonLd = await page.locator('script[type="application/ld+json"]').allTextContents();
     expect(jsonLd.some((text) => text.includes('"@type":"Article"'))).toBe(true);
+    await expect(page.locator("#lms-mcp-servers")).toBeVisible();
     await expect(page.locator('a[href="/docs/mcp"]').first()).toBeVisible();
     await expect(page.locator('a[href="/docs/review-gate"]').first()).toBeVisible();
     await expect(page.locator('a[href="/docs/how-it-works"]').first()).toBeVisible();
