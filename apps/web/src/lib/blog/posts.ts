@@ -68,8 +68,8 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "ai generated training content review",
     ],
     related: [
+      "check-ai-generated-quiz-questions",
       "best-ai-tool-for-creating-course-content",
-      "turn-a-powerpoint-into-an-online-course",
       "claude-code-course-generator",
     ],
   },
@@ -509,6 +509,29 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "add-spaced-repetition-to-an-online-course",
       "turn-sops-into-onboarding-training",
       "how-to-create-a-microlearning-course",
+    ],
+  },
+  {
+    slug: "check-ai-generated-quiz-questions",
+    title: "How to Check AI-Generated Quiz Questions (With a Script)",
+    heading: "How to check AI-generated quiz questions",
+    description:
+      "See if you can pass by always picking the longest option or the same letter. Then check for one right answer and a source line. Includes a short script and our own results.",
+    summary:
+      "Picking the longest option scored 92% on one of our own courses. The script that found it, and how to fix the questions.",
+    publishedAt: "2026-12-30",
+    updatedAt: "2026-12-30",
+    keywords: [
+      "check ai generated quiz questions",
+      "ai generated quiz questions",
+      "how to make multiple choice questions",
+      "multiple choice question longest answer",
+      "ai quiz question quality",
+    ],
+    related: [
+      "ai-generated-course-quality-checklist",
+      "design-a-mastery-learning-course",
+      "how-to-create-an-exam-prep-course",
     ],
   },
 ];

@@ -462,6 +462,26 @@ test.describe("Blog smoke tests", () => {
     ).toBeVisible();
   });
 
+  test("/blog/check-ai-generated-quiz-questions loads with heading, Article JSON-LD and links", async ({ page }) => {
+    const res = await page.goto("/blog/check-ai-generated-quiz-questions");
+    expect(res?.status()).toBe(200);
+    await expect(page.getByRole("heading", { level: 1 }).first()).toContainText(
+      /check AI-generated quiz questions/i,
+    );
+    const jsonLd = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(jsonLd.some((text) => text.includes('"@type":"Article"'))).toBe(true);
+    await expect(page.locator('main a[href="/docs/review-gate"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/docs/quickstart"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/sign-up"]').first()).toBeVisible();
+  });
+
+  test("/blog/ai-generated-course-quality-checklist links to the quiz question post", async ({ page }) => {
+    await page.goto("/blog/ai-generated-course-quality-checklist");
+    await expect(
+      page.locator('main a[href="/blog/check-ai-generated-quiz-questions"]').first(),
+    ).toBeVisible();
+  });
+
   test("unknown blog slugs return 404", async ({ page }) => {
     const res = await page.goto("/blog/does-not-exist");
     expect(res?.status()).toBe(404);

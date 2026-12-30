@@ -149,7 +149,11 @@ Stats: 2 concepts (2 authored, 0 stubs), 2 KPs, 6 problems`}</Code>
         <strong>12. One right answer per question.</strong> For each multiple
         choice question, read every wrong option and ask whether it could be
         true under your rules. &quot;A partial refund&quot; is a bad distractor
-        if your team gives partial refunds in some cases.
+        if your team gives partial refunds in some cases. Then see{" "}
+        <A href="/blog/check-ai-generated-quiz-questions">
+          how to check AI-generated quiz questions
+        </A>{" "}
+        for a script that finds answers you can guess from their length.
       </P>
       <P>
         <strong>13. Current, official source.</strong> A Graspful course file
