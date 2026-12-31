@@ -7,6 +7,7 @@ import {
   privatePageRobots,
 } from "@/lib/seo/surface-indexing";
 import { BLOG_POSTS } from "@/lib/blog/posts";
+import { DOCS_UPDATED } from "@/lib/seo/docs-updated";
 
 describe("sitemap", () => {
   it("includes marketing pages for the platform host", async () => {
@@ -113,12 +114,24 @@ describe("sitemap", () => {
   it("omits lastModified on pages with no tracked change date", () => {
     for (const surface of ["platform", "academy"] as const) {
       const entries = buildSitemapEntries("https://graspful.ai", surface).filter(
-        (entry) => !entry.url.includes("/blog/"),
+        (entry) => !entry.url.includes("/blog/") && !entry.url.includes("/docs/"),
       );
       expect(entries.length).toBeGreaterThan(0);
       for (const entry of entries) {
         expect(entry.lastModified).toBeUndefined();
       }
+    }
+  });
+
+  it("reports a tracked change date for every docs page", () => {
+    const docs = buildSitemapEntries("https://graspful.ai", "platform").filter(
+      (entry) => entry.url.includes("/docs/"),
+    );
+    const paths = docs.map((entry) => new URL(entry.url).pathname);
+    expect(paths.sort()).toEqual(Object.keys(DOCS_UPDATED).sort());
+    for (const entry of docs) {
+      expect(entry.lastModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(new Date(entry.lastModified!).getTime()).toBeLessThanOrEqual(Date.now());
     }
   });
 
