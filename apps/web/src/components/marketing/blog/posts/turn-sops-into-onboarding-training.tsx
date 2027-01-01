@@ -262,6 +262,13 @@ graspful import refunds.yaml --org your-org --replace --archive-missing`}</Code>
         </A>
         .
       </P>
+      <P>
+        Training more than one role? See{" "}
+        <A href="/blog/how-to-create-role-based-training">
+          how to create role-based training from one course
+        </A>
+        .
+      </P>
     </>
   );
 }
