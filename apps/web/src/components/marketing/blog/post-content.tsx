@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import { HowToCreateRoleBasedTraining } from "./posts/how-to-create-role-based-training";
 import { CheckAiGeneratedQuizQuestions } from "./posts/check-ai-generated-quiz-questions";
 import { WhyEmployeesForgetTraining } from "./posts/why-employees-forget-training";
 import { TurnATextbookIntoACourseWithClaude } from "./posts/turn-a-textbook-into-a-course-with-claude";
@@ -46,4 +47,5 @@ export const BLOG_POST_CONTENT: Record<string, ComponentType> = {
   "turn-a-textbook-into-a-course-with-claude": TurnATextbookIntoACourseWithClaude,
   "why-employees-forget-training": WhyEmployeesForgetTraining,
   "check-ai-generated-quiz-questions": CheckAiGeneratedQuizQuestions,
+  "how-to-create-role-based-training": HowToCreateRoleBasedTraining,
 };

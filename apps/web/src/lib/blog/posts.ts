@@ -116,7 +116,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     related: [
       "free-training-platform-for-a-small-team",
       "why-employees-forget-training",
-      "how-to-create-a-microlearning-course",
+      "how-to-create-role-based-training",
     ],
   },
   {
@@ -532,6 +532,29 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "ai-generated-course-quality-checklist",
       "design-a-mastery-learning-course",
       "how-to-create-an-exam-prep-course",
+    ],
+  },
+  {
+    slug: "how-to-create-role-based-training",
+    title: "How to Create Role-Based Training From One Course",
+    heading: "How to create role-based training from one course",
+    description:
+      "Write down what each role must be able to do, then work backwards through what those goals depend on. Includes a short script and a real 9.5-hour course cut to 2.3 to 4.6 hours per role.",
+    summary:
+      "A 37-topic onboarding course, three sample roles, and a script that finds the part each one needs.",
+    publishedAt: "2026-12-31",
+    updatedAt: "2026-12-31",
+    keywords: [
+      "role based training",
+      "how to create role based training",
+      "role based training plan",
+      "role based onboarding",
+      "personalized employee training",
+    ],
+    related: [
+      "add-a-pre-assessment-to-an-online-course",
+      "turn-sops-into-onboarding-training",
+      "free-training-platform-for-a-small-team",
     ],
   },
 ];
