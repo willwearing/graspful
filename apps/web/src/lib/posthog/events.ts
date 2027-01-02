@@ -444,6 +444,8 @@ export type LandingCtaLocation =
     | "hero"
     | "pricing_free"
     | "pricing_creator"
+    | "pricing_quickstart"
+    | "pricing_agents"
     | "product_proof_primary"
     | "product_proof_details"
     | "seo_pillar_primary"

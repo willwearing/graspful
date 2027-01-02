@@ -26,6 +26,8 @@ export function PricingSection({ headingLevel = "h2" }: { headingLevel?: Pricing
         <p className="mx-auto mt-4 max-w-xl text-center text-muted-foreground">
           {isPosthog
             ? "Create an account to access lessons, answer practice questions, and track your progress."
+            : isCreator && headingLevel === "h1"
+            ? "Graspful costs $0 today. Draft and review courses on your computer with no account. Create one when you are ready to import and publish."
             : isCreator
             ? "Draft and review courses locally. Create an account when you are ready to import your work."
             : "Create an account to see the courses and access options available in this academy."}
